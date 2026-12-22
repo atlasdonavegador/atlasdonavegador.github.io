@@ -1,0 +1,57 @@
+/* Página Mapas e pôsteres. Usa só os tokens e componentes do atlas.css. */
+
+/* ---------- ABERTURA: texto e três folhas em leque */
+.mapas-abertura { padding: var(--e7) 0; overflow: clip; }
+.mapas-abertura__grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e6); align-items: center; }
+.mapas-abertura__titulo {
+  font-family: var(--f-titulo); font-weight: 700; color: var(--tinta); margin: .4rem 0 0;
+  font-size: clamp(2.1rem, 4vw, 3.5rem); line-height: 1.06; letter-spacing: -.005em;
+}
+.mapas-abertura__titulo em { font-style: normal; color: var(--lacre); }
+.mapas-abertura__apoio { font-size: var(--t-3); line-height: 1.4; color: var(--texto-suave); margin: var(--e4) 0 var(--e5); max-width: 32rem; }
+.leque { position: relative; height: 29rem; }
+.leque img {
+  position: absolute; left: 50%; top: 50%; width: 17rem; height: auto; border: 5px solid var(--papel-claro);
+  box-shadow: 0 2px 5px rgba(58, 38, 22, .3), 0 20px 34px -16px rgba(58, 38, 22, .75);
+}
+.leque img:nth-child(1) { transform: translate(-50%, -50%) rotate(1.5deg); z-index: 3; }
+.leque img:nth-child(2) { transform: translate(-98%, -48%) rotate(-8deg); z-index: 1; }
+.leque img:nth-child(3) { transform: translate(-2%, -47%) rotate(9deg); z-index: 2; }
+
+/* ---------- GALERIA */
+.mapas-galeria { background: rgba(246, 236, 214, .55); border-block: 1px solid var(--linha); }
+.mapas-galeria__grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e6); }
+.mapas-galeria__grade > li { display: flex; }
+.folha { flex: 1; min-width: 0; padding: var(--e5); display: flex; flex-direction: column; }
+.folha__texto { flex: 1; display: flex; flex-direction: column; padding-top: var(--e6); }
+.folha__texto .meta { margin: 0; }
+.folha__texto .titulo-3 { margin: .35rem 0 .5rem; }
+.folha__texto p { margin: 0 0 var(--e4); }
+.folha__botoes { display: flex; flex-wrap: wrap; gap: var(--e3); margin-top: auto !important; }
+.folha__historia {
+  align-self: flex-start; font-family: var(--f-dado); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--lacre); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .15rem;
+}
+.folha__historia:hover { color: var(--tinta); }
+
+/* ---------- COMO IMPRIMIR */
+.imprimir__lista { list-style: none; margin: var(--e6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e6); }
+.imprimir__lista li { text-align: center; }
+.imprimir__lista p { margin: var(--e3) auto 0; max-width: 20rem; color: var(--texto-suave); }
+.imprimir__num {
+  display: inline-grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; margin-bottom: var(--e4);
+  font-family: var(--f-titulo); font-weight: 700; font-size: 1.15rem; color: var(--papel-claro);
+  background: var(--lacre); box-shadow: 0 0 0 3px var(--papel-claro), 0 0 0 4px var(--dourado);
+}
+
+@media (max-width: 760px) {
+  .mapas-abertura { padding: var(--e5) 0 var(--e6); }
+  .mapas-abertura__grade { grid-template-columns: 1fr; gap: var(--e5); }
+  .leque { height: 64vw; }
+  .leque img { width: 40vw; border-width: 3px; }
+  .leque img:nth-child(2) { transform: translate(-96%, -48%) rotate(-8deg); }
+  .leque img:nth-child(3) { transform: translate(-4%, -47%) rotate(9deg); }
+  .mapas-galeria__grade, .imprimir__lista { grid-template-columns: 1fr; }
+  .folha { padding: var(--e4); }
+  .folha__botoes .botao { flex: 1 1 auto; text-align: center; }
+}

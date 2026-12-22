@@ -1,0 +1,195 @@
+/* =========================================================================
+   Página Histórias (o mapa por regiões, as cartas das séries e os documentários)
+   e as páginas de cada série (apresentação e a fileira de episódios).
+   Usa só os tokens e componentes do atlas.css (Design System).
+   ========================================================================= */
+
+/* ---------- ABERTURA */
+.lista-abertura { padding: var(--e7) 0 var(--e5); }
+.lista-abertura__titulo {
+  font-family: var(--f-titulo); font-weight: 700; color: var(--tinta); margin: .35rem 0 0;
+  font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1.08; letter-spacing: -.005em; max-width: 52rem;
+}
+.lista-abertura__titulo em { font-style: normal; color: var(--lacre); }
+.lista-abertura__apoio { font-size: var(--t-3); line-height: 1.35; color: var(--texto-suave); margin: var(--e3) 0 0; max-width: 40rem; }
+
+/* ---------- FAIXA DAS SÉRIES: presa embaixo do cabeçalho; no computador fica toda à vista, no celular corre de lado */
+.faixa-series {
+  position: sticky; top: var(--altura-cabecalho, 59px); z-index: 30;
+  background: rgba(239, 227, 200, .97);
+  border-block: 1px solid var(--linha);
+}
+.faixa-series__dentro { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .45rem; padding-block: .7rem; max-width: 80rem; }
+.faixa-series__rotulo { font-family: var(--f-dado); font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--sepia); margin-right: var(--e2); }
+.faixa-series__item {
+  flex: none; text-decoration: none;
+  font-family: var(--f-dado); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--tinta); background: var(--papel-claro); border: 1px solid var(--dourado); border-radius: 999px;
+  padding: .5rem .7rem; transition: background var(--d-medio), color var(--d-medio);
+}
+.faixa-series__item span {
+  display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; margin-left: .3rem; border-radius: 50%;
+  background: var(--tinta); color: var(--papel-claro); font-size: .72rem; letter-spacing: 0;
+}
+.faixa-series__item:hover { background: var(--papel-escuro); color: var(--tinta); }
+.faixa-series__item[aria-current], .faixa-series__item[aria-pressed="true"] { background: var(--tinta); color: var(--papel-claro); }
+.faixa-series__item[aria-current] span, .faixa-series__item[aria-pressed="true"] span { background: var(--lacre); }
+button.faixa-series__item { cursor: pointer; }
+#series { scroll-margin-top: calc(var(--altura-cabecalho, 59px) + 3.5rem); }
+
+/* ---------- AS SÉRIES: uma carta por série */
+.series-todas__cabeca { max-width: 46rem; }
+.series-todas__apoio { font-size: 1.1rem; line-height: 1.5; color: var(--texto-suave); margin: var(--e3) 0 0; }
+.grade-series { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e5); margin-bottom: var(--e6); }
+.grade-series--tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.serie-carta .carta__gravura { aspect-ratio: 3 / 4; }
+.serie-carta .carta__corpo { display: flex; flex-direction: column; flex: 1; }
+.serie-carta .carta__gancho { flex: 1; }
+.serie-carta__acao {
+  align-self: flex-start; margin-top: var(--e4); font-family: var(--f-dado); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--lacre); border-bottom: 1px solid currentColor; padding-bottom: .15rem;
+}
+
+/* ---------- UMA SÉRIE ESCOLHIDA: 3 episódios e, se houver mais, o botão para a página da série */
+.serie-vista[hidden], .series-todas__vista[hidden] { display: none; }
+.serie__cabeca {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: var(--e5);
+  margin-bottom: var(--e5); border-bottom: 1px solid var(--linha); padding-bottom: var(--e4);
+}
+.serie__cabeca .titulo-2 { margin: .3rem 0 .25rem; }
+.serie__frase { margin: 0; color: var(--texto-suave); font-size: 1.05rem; }
+.serie__sobre {
+  flex: none; font-family: var(--f-dado); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--lacre); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .15rem;
+}
+.serie__sobre:hover { color: var(--tinta); }
+.serie-vista .grade-cartas { margin-bottom: 0; }
+.serie__rodape { margin: var(--e6) 0 var(--e6); text-align: center; }
+.serie__mais {
+  display: inline-flex; align-items: center; gap: .55rem; text-decoration: none;
+  font-family: var(--f-dado); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--tinta); background: transparent; border: 1.5px solid var(--tinta); padding: .8rem 1.3rem;
+  transition: background var(--d-medio), color var(--d-medio);
+}
+.serie__mais-n {
+  display: inline-grid; place-items: center; min-width: 1.7rem; height: 1.7rem; padding: 0 .3rem; border-radius: 999px;
+  background: var(--lacre); color: var(--papel-claro); font-size: .74rem; letter-spacing: 0;
+}
+.serie__mais:hover { background: var(--tinta); color: var(--papel-claro); }
+.serie-vista:not(:has(.serie__rodape)) { margin-bottom: var(--e6); }
+
+/* ---------- PÁGINA DA SÉRIE: apresentação ao lado da capa, e os episódios numa fileira que corre de lado */
+.serie-abertura { padding: var(--e7) 0 var(--e6); }
+.serie-abertura__grade { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: var(--e7); align-items: center; }
+.trilha a { color: var(--sepia); text-decoration: none; border-bottom: 1px solid currentColor; }
+.trilha a:hover { color: var(--lacre); }
+.trilha span { margin: 0 .35rem; }
+.serie-abertura__titulo {
+  font-family: var(--f-titulo); font-weight: 700; color: var(--tinta); margin: .4rem 0 0;
+  font-size: clamp(2.1rem, 4vw, 3.4rem); line-height: 1.06;
+}
+.serie-abertura__frase { font-family: var(--f-titulo); font-size: 1.3rem; line-height: 1.35; color: var(--lacre); margin: var(--e3) 0 var(--e5); }
+.serie-abertura__texto-longo p { font-size: 1.08rem; line-height: 1.65; color: var(--texto); margin: 0 0 var(--e4); max-width: 38rem; }
+.serie-abertura__capa { margin: 0; padding: 10px; justify-self: end; width: min(100%, 26rem); }
+.serie-abertura__capa img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: cover; border: 1px solid var(--linha); }
+
+.serie-videos { background: rgba(246, 236, 214, .55); border-block: 1px solid var(--linha); }
+.serie-videos__cabeca { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--e5); margin-bottom: var(--e5); }
+.serie-videos__cabeca .titulo-2 { margin: .3rem 0 0; }
+.fileira__setas { display: flex; gap: var(--e2); }
+.fileira__setas[hidden] { display: none; }
+.fileira__seta {
+  cursor: pointer; width: 2.9rem; height: 2.9rem; border-radius: 50%; font-size: 1.15rem; line-height: 1;
+  color: var(--tinta); background: var(--papel-claro); border: 1px solid var(--dourado);
+  transition: background var(--d-medio), color var(--d-medio), opacity var(--d-medio);
+}
+.fileira__seta:hover:not(:disabled) { background: var(--tinta); color: var(--papel-claro); }
+.fileira__seta:disabled { opacity: .35; cursor: default; }
+.fileira {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--e6)) / 3); gap: var(--e6);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
+  padding: 8px 2px var(--e3); margin: -8px -2px 0;
+}
+.fileira::-webkit-scrollbar { display: none; }
+/* no computador também dá para arrastar a fileira com o mouse */
+.fileira--arrasta { cursor: grab; }
+.fileira--arrastando { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.fileira--arrastando img { pointer-events: none; }
+.fileira img { -webkit-user-drag: none; }
+#videos { scroll-margin-top: var(--altura-cabecalho, 59px); }
+.fileira > .carta { scroll-snap-align: start; }
+/* com mais episódios do que cabem, o próximo aparece pela metade na borda, como num catálogo de streaming,
+   e a borda direita esmaece até a pessoa chegar ao fim da fileira */
+.fileira:has(> :nth-child(4)) { grid-auto-columns: calc((100% - 3 * var(--e6)) / 3.3); }
+.fileira--mais { -webkit-mask-image: linear-gradient(90deg, #000 86%, rgba(0, 0, 0, .35)); mask-image: linear-gradient(90deg, #000 86%, rgba(0, 0, 0, .35)); }
+.movimento-calmo .fileira { scroll-behavior: auto; }
+
+.outras-series .cabeca-secao { margin-bottom: var(--e6); }
+
+/* ---------- DOCUMENTÁRIOS */
+.docs { position: relative; isolation: isolate; overflow: hidden; background: rgba(246, 236, 214, .55); border-block: 1px solid var(--linha); margin-top: var(--e7); }
+.docs__cabeca { max-width: 40rem; margin-bottom: var(--e6); }
+.docs__cabeca .titulo-2 { margin: .3rem 0 var(--e3); }
+.docs__cabeca p:last-child { color: var(--texto-suave); margin: 0; }
+.docs__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e5); }
+.doc {
+  display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: var(--e4); height: 100%;
+  padding: var(--e5); text-decoration: none; color: inherit;
+  background: var(--papel-claro); border: 1px solid var(--dourado);
+  box-shadow: inset 0 0 0 4px var(--papel-claro), inset 0 0 0 5px rgba(184, 137, 58, .6), var(--sombra-papel);
+  transition: transform var(--d-medio) var(--curva-pena), box-shadow var(--d-medio) var(--curva-pena);
+}
+.doc:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 4px var(--papel-claro), inset 0 0 0 5px rgba(184, 137, 58, .6), var(--sombra-funda); color: inherit; }
+.doc__num {
+  display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  font-family: var(--f-titulo); font-weight: 700; font-size: 1.1rem; color: var(--papel-claro);
+  background: var(--lacre); box-shadow: 0 0 0 3px var(--papel-claro), 0 0 0 4px var(--dourado);
+}
+.doc__titulo { display: block; font-family: var(--f-titulo); font-weight: 700; font-size: 1.25rem; line-height: 1.18; margin: .3rem 0 .4rem; color: var(--tinta); }
+.doc__gancho { display: block; color: var(--texto-suave); font-size: .98rem; line-height: 1.45; }
+
+/* ---------- SIGA */
+.siga { text-align: center; }
+.siga .titulo-2 { margin: .3rem 0 var(--e5); }
+.redes { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e3); }
+
+/* ---------- Telas menores */
+@media (max-width: 1100px) {
+  .grade-series { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .docs__lista { grid-template-columns: 1fr; }
+  .fileira { grid-auto-columns: calc((100% - var(--e6)) / 2); }
+  .fileira:has(> :nth-child(3)) { grid-auto-columns: calc((100% - 2 * var(--e6)) / 2.3); }
+}
+@media (max-width: 760px) {
+  .lista-abertura { padding: var(--e6) 0 var(--e4); }
+  .lista-abertura__titulo { font-size: clamp(1.75rem, 7.4vw, 2.3rem); }
+  .lista-abertura__apoio { font-size: 1.08rem; }
+  .doc { padding: var(--e4); }
+  .faixa-series__dentro {
+    flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding-inline: var(--e5);
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .faixa-series__dentro::-webkit-scrollbar { display: none; }
+  .faixa-series__rotulo { display: none; }
+  .serie__cabeca { flex-direction: column; align-items: flex-start; gap: var(--e3); }
+  .serie__mais { font-size: .72rem; padding: .75rem 1rem; }
+  /* séries em 2 x 2, só com capa, título e quantidade */
+  .grade-series, .grade-series--tres { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e3); }
+  .serie-carta .carta__gravura { margin: 6px 6px 0; }
+  .serie-carta .carta__corpo { padding: var(--e3) var(--e3) var(--e4); }
+  .serie-carta .carta__titulo { font-size: 1.08rem; }
+  .serie-carta .carta__gancho { display: none; }
+  .serie-carta__acao { font-size: .64rem; letter-spacing: .08em; margin-top: var(--e3); }
+  /* página da série: capa em cima, larga e baixa; fileira com um episódio e um pedaço do próximo */
+  .serie-abertura { padding: var(--e5) 0 var(--e6); }
+  .serie-abertura__grade { grid-template-columns: 1fr; gap: var(--e5); }
+  .serie-abertura__capa { order: -1; justify-self: stretch; width: 100%; padding: 8px; }
+  .serie-abertura__capa img { aspect-ratio: 16 / 10; max-height: none; object-position: 50% 40%; }
+  .serie-abertura__frase { font-size: 1.15rem; }
+  .serie-abertura__texto-longo p { font-size: 1.02rem; }
+  .fileira { grid-auto-columns: 80%; gap: var(--e4); }
+  .fileira:has(> :nth-child(2)) { grid-auto-columns: 80%; }
+  .fileira__setas { display: none; }
+}

@@ -1,0 +1,95 @@
+/* Página de história (modelo: Muro de Berlim). Usa os tokens e componentes de atlas.css. */
+
+/* Abertura: a gravura do episódio fica parada; ao rolar, o gancho sai desfocando
+   e a promessa entra. Sem JS: tudo visível, um embaixo do outro. */
+.abertura-viva { position: relative; }
+.js .abertura-viva { height: 190vh; height: 190svh; }
+.abertura-viva__palco {
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: var(--e8); align-items: center;
+  max-width: var(--largura-site); margin: 0 auto; padding: var(--e7) var(--e5);
+}
+.js .abertura-viva__palco { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: 68px; padding-bottom: var(--e4); }
+.abertura-viva__gravura {
+  grid-column: 2; grid-row: 1; position: relative; margin: 0; justify-self: center;
+  height: min(80vh, 860px); height: min(80svh, 860px); aspect-ratio: 600 / 1072; max-width: 100%;
+  border: 1px solid var(--dourado); box-shadow: inset 0 0 0 4px var(--papel-claro), var(--sombra-funda);
+  background: var(--papel-escuro);
+}
+.abertura-viva__gravura img { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); object-fit: cover; }
+.abertura-viva__fita { position: absolute; left: 50%; bottom: 6%; translate: -50% 0; white-space: nowrap; z-index: 2; }
+
+.abertura-viva__texto { grid-column: 1; grid-row: 1; }
+.js .abertura-viva__texto { display: grid; }
+.js .abertura-viva__etapa { grid-area: 1 / 1; align-self: center; }
+.abertura-viva__etapa--dois { margin-top: var(--e7); }
+.js .abertura-viva__etapa--dois { margin-top: 0; }
+.abertura-viva__titulo { margin: var(--e3) 0 var(--e5); text-transform: none; letter-spacing: .005em; font-size: clamp(2.2rem, 3.9vw, 3.4rem); line-height: 1.08; }
+.abertura-viva__titulo .destaque { color: var(--lacre); white-space: nowrap; }
+.abertura-viva__gancho { color: var(--texto-suave); font-weight: 400; font-size: clamp(1.3rem, 1.05rem + 1vw, 1.75rem); margin: 0; }
+.abertura-viva__promessa { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3rem); line-height: 1.12; margin: var(--e3) 0 var(--e5); }
+.abertura-viva__promessa em { font-style: normal; color: var(--lacre); }
+.abertura-viva__tempo { margin: 0 0 var(--e5); }
+.abertura-viva [data-sai], .abertura-viva [data-entra] { will-change: opacity, filter, transform; }
+
+/* convite para rolar (nota do usuário: "deixe mais explícito"): etiqueta de papel + selo de lacre com seta que quica */
+.abertura-viva__rolar { display: none; }
+.js .abertura-viva__rolar { display: flex; position: absolute; left: 50%; bottom: calc(var(--altura-cabecalho, 61px) + 1rem); translate: -50% 0; flex-direction: column; align-items: center; gap: .6rem; margin: 0; z-index: 3; }
+.abertura-viva__rolar span { font-size: .82rem; letter-spacing: .16em; color: var(--tinta); background: var(--papel-claro); border: 1px solid var(--dourado); padding: .5rem 1.2rem; box-shadow: var(--sombra-papel); white-space: nowrap; }
+.abertura-viva__rolar i { position: relative; width: 44px; height: 44px; border-radius: 50%; background: var(--lacre); box-shadow: 0 0 0 3px rgba(246, 236, 214, .9), 0 0 0 4px var(--dourado), 0 6px 14px rgba(58, 38, 22, .35); animation: rolar-quica 1.8s var(--curva-pena) infinite; }
+.abertura-viva__rolar i::before { content: ''; position: absolute; left: 50%; top: 42%; width: 12px; height: 12px; border-right: 2.5px solid var(--papel-claro); border-bottom: 2.5px solid var(--papel-claro); translate: -50% -50%; rotate: 45deg; }
+@keyframes rolar-quica { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(9px); } 65% { transform: translateY(2px); } }
+.movimento-calmo .abertura-viva__rolar i { animation: none; }
+
+@media (max-width: 860px) {
+  .abertura-viva__palco { grid-template-columns: 1fr; gap: var(--e5); padding: var(--e5) var(--e4); }
+  .abertura-viva__gravura { grid-column: 1; height: 64vh; height: 64svh; }
+  .abertura-viva__texto { grid-column: 1; grid-row: 2; }
+  /* no celular a gravura ocupa a tela e o texto fica embaixo, sobre o papel */
+  .js .abertura-viva__palco { display: block; padding: 0; overflow: hidden; }
+  .js .abertura-viva__gravura { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; justify-self: stretch; border: 0; box-shadow: none; }
+  .js .abertura-viva__gravura img { inset: 0; width: 100%; height: 100%; }
+  .js .abertura-viva__palco::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: linear-gradient(to bottom, rgba(239, 227, 200, .0) 26%, rgba(239, 227, 200, .9) 46%, var(--papel) 58%); }
+  .js .abertura-viva__texto { position: absolute; left: 0; right: 0; bottom: calc(var(--altura-cabecalho, 58px) + 4.4rem); z-index: 3; padding: 0 var(--e5); }
+  .js .abertura-viva__etapa { align-self: end; }
+  .abertura-viva__fita { bottom: auto; top: 13%; font-size: .74rem; letter-spacing: .12em; }
+  .abertura-viva__titulo { font-size: clamp(1.9rem, 8.4vw, 2.6rem); margin-bottom: var(--e4); }
+  .abertura-viva__gancho { font-size: 1.2rem; }
+  .abertura-viva__promessa { font-size: 1.75rem; }
+  .js .abertura-viva__rolar { bottom: calc(var(--altura-cabecalho, 58px) + 1.1rem); gap: .6rem; flex-direction: row; }
+  .abertura-viva__rolar span { font-size: .7rem; padding: .4rem .85rem; }
+  .abertura-viva__rolar i { width: 34px; height: 34px; }
+  .abertura-viva__rolar i::before { width: 10px; height: 10px; }
+}
+
+/* Em 30 segundos + vídeo */
+.resumo-e-video { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: var(--e7); align-items: center; }
+@media (max-width: 860px) { .resumo-e-video { grid-template-columns: 1fr; } .video { max-width: 18rem; } }
+
+/* Mensagem final */
+.final__dentro { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr); gap: var(--e7); align-items: center; }
+.final__gravura { margin: 0; }
+.final__gravura img { border: 1px solid var(--dourado); box-shadow: inset 0 0 0 4px var(--papel-claro), var(--sombra-papel); max-height: 62vh; width: auto; height: auto; }
+.final .mensagem { text-align: left; }
+@media (max-width: 860px) {
+  .final__dentro { grid-template-columns: 1fr; justify-items: center; }
+  .final__gravura img { max-height: 46vh; }
+  .final .mensagem { text-align: center; }
+}
+
+/* os cartões que ainda vão deslizar esperam 24px à direita: sem o corte, a página ganhava rolagem lateral no celular
+   (clip, e não hidden, para o mapa fixo continuar fixo) */
+main { overflow-x: clip; }
+
+/* Bônus: o pôster da história (quando há) e o livro */
+.bonus__cabeca { text-align: center; }
+.bonus__cabeca .fita { margin-bottom: var(--e4); }
+.bonus__cabeca .titulo-2 { margin: 0; }
+.bonus__grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e6); margin: var(--e6) 0 var(--e7); }
+.bonus__grade .livro { width: 100%; max-width: 54rem; justify-self: center; }
+/* a folha é um A3: abaixo de ~640px as letras somem, por isso ela é grande e ainda amplia */
+.poster { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: var(--e6); align-items: center; padding: var(--e6); }
+.poster__texto .titulo-3 { margin: .4rem 0 .7rem; }
+.poster__texto p { margin: 0 0 var(--e4); }
+@media (max-width: 860px) { .poster { grid-template-columns: 1fr; padding: var(--e5); } }
+

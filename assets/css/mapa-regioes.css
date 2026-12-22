@@ -1,0 +1,156 @@
+/* =========================================================================
+   Mapa por regiões (página inicial e página Histórias)
+   O mapa-múndi parado com um selo por região; um toque leva a câmera até lá.
+   Com .regiao-painel, a lista das histórias abre ao lado do mapa (embaixo no celular).
+   (O "A seguir" fica no atlas.css, porque toda página usa.)
+   Script: assets/js/mapa-regioes.js
+   ========================================================================= */
+
+/* as regiões em botões: no celular, uma fila que corre de lado; no computador, os selos do mapa bastam */
+.regioes { display: none; }
+.regioes__item {
+  flex: none; scroll-snap-align: start; cursor: pointer;
+  font-family: var(--f-dado); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--tinta); background: var(--papel-claro); border: 1px solid var(--dourado); border-radius: 999px;
+  padding: .55rem .9rem; transition: background var(--d-medio), color var(--d-medio);
+}
+.regioes__item span {
+  display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; margin-left: .3rem; border-radius: 50%;
+  background: var(--lacre); color: var(--papel-claro); font-size: .72rem; letter-spacing: 0;
+}
+.regioes__item[aria-pressed="true"] { background: var(--lacre); color: var(--papel-claro); }
+.regioes__item[aria-pressed="true"] span { background: var(--papel-claro); color: var(--lacre); }
+
+.mundo-caixa { position: relative; margin-top: var(--e6); }
+.mundo { position: relative; margin: 0; padding: 0; overflow: hidden; background: #DCE3DA; aspect-ratio: 1786 / 771; }
+.mundo__tela {
+  position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1786 / 771;
+  transform-origin: 0 0; --z: 1;
+  transition: transform 1300ms var(--curva-pena);
+}
+.mundo__tela > img { display: block; width: 100%; height: 100%; }
+.mundo__pontos, .mundo__regioes { position: absolute; inset: 0; }
+.mundo__legenda {
+  position: absolute; right: .9rem; bottom: .6rem; z-index: 3; margin: 0;
+  font-family: var(--f-dado); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--sepia); background: rgba(246, 236, 214, .86); padding: .25rem .55rem;
+  transition: opacity var(--d-medio);
+}
+.mundo[data-regiao] .mundo__legenda { opacity: 0; }
+.mundo__voltar {
+  position: absolute; left: .8rem; top: .8rem; z-index: 4; cursor: pointer;
+  font-family: var(--f-dado); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--papel-claro); background: var(--tinta); border: 0; padding: .6rem .9rem;
+  box-shadow: var(--sombra-papel);
+}
+.mundo__voltar:hover { background: var(--lacre); }
+
+/* selo de cada região: um círculo de lacre com o número de histórias e o nome ao lado */
+.selo-regiao {
+  position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; padding: 0; border: 0; background: none;
+  z-index: 2; cursor: pointer; scale: calc(1 / var(--z)); transition: opacity var(--d-medio), visibility var(--d-medio);
+}
+.js .mundo__regioes > .selo-regiao { clip-path: none; }
+.selo-regiao__n {
+  position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--f-titulo); font-weight: 700; font-size: 1.05rem;
+  color: var(--papel-claro); background: var(--lacre);
+  box-shadow: 0 0 0 3px var(--papel-claro), 0 0 0 4px var(--dourado), 0 6px 14px -4px rgba(58, 38, 22, .55);
+  transition: transform var(--d-medio) var(--curva-pena);
+}
+.selo-regiao__n::after {              /* o anel que chama o toque */
+  content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--lacre);
+  animation: anel-ponto 2.6s var(--curva-pena) infinite; animation-delay: calc(var(--i, 0) * 400ms);
+}
+.selo-regiao__nome {
+  position: absolute; left: 24px; top: 0; transform: translateY(-50%); white-space: nowrap;
+  font-family: var(--f-titulo); font-weight: 700; font-size: .86rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--tinta); background: rgba(246, 236, 214, .9); padding: .2rem .5rem; box-shadow: 0 0 0 1px var(--linha);
+}
+.selo-regiao:hover .selo-regiao__n, .selo-regiao:focus-visible .selo-regiao__n { transform: scale(1.15); }
+.selo-regiao:hover .selo-regiao__nome { color: var(--lacre); }
+.selo-regiao:focus-visible { outline: none; }
+.selo-regiao:focus-visible .selo-regiao__n { outline: 2px solid var(--tinta); outline-offset: 4px; }
+.mundo[data-regiao] .selo-regiao { opacity: 0; visibility: hidden; }
+@keyframes anel-ponto { from { transform: scale(.85); opacity: .85; } to { transform: scale(1.9); opacity: 0; } }
+
+/* os pontos das histórias: discretos no mundo inteiro, numerados quando a região abre */
+.ponto {
+  position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; z-index: 1;
+  scale: calc(1 / var(--z)); transition: opacity var(--d-medio);
+  text-decoration: none; color: var(--tinta); pointer-events: none; opacity: .5;
+}
+.ponto::before { content: ""; position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; border-radius: 50%; }
+.ponto::after {
+  content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--tinta); box-shadow: 0 0 0 2px var(--papel-claro);
+}
+.mundo[data-regiao] .ponto { opacity: .18; }
+.mundo[data-regiao] .ponto.na-regiao { opacity: 1; pointer-events: auto; z-index: 2; }
+.mundo[data-regiao] .ponto.na-regiao::after {
+  content: attr(data-n); left: -13px; top: -13px; width: 26px; height: 26px;
+  display: grid; place-items: center; font-family: var(--f-titulo); font-weight: 700; font-size: .85rem; line-height: 1;
+  color: var(--papel-claro); background: var(--tinta);
+  transition: background var(--d-medio), transform var(--d-medio) var(--curva-pena);
+}
+.mundo[data-regiao] .ponto.na-regiao.ponto--destaque::after,
+.mundo[data-regiao] .ponto.na-regiao.ativo::after,
+.mundo[data-regiao] .ponto.na-regiao:hover::after { background: var(--lacre); }
+.mundo[data-regiao] .ponto.na-regiao.ativo::after, .mundo[data-regiao] .ponto.na-regiao:hover::after { transform: scale(1.2); }
+.ponto:focus-visible { outline: none; }
+.ponto:focus-visible::before { outline: 2px solid var(--lacre); outline-offset: 2px; }
+.ponto__nome {
+  position: absolute; left: 0; top: 17px; transform: translateX(-50%); white-space: nowrap;
+  font-family: var(--f-titulo); font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--tinta); text-shadow: 0 0 3px var(--papel-claro), 0 0 6px var(--papel-claro), 0 0 9px var(--papel-claro);
+  opacity: 0; transition: opacity var(--d-medio) 500ms; pointer-events: none;
+}
+.mundo[data-regiao] .ponto.na-regiao .ponto__nome { opacity: 1; }
+.mundo[data-regiao] .ponto.na-regiao.ativo .ponto__nome { color: var(--lacre); }
+
+/* o painel com as histórias da região: ao lado do mapa no computador, embaixo dele no celular */
+.regiao-painel {
+  position: absolute; top: .9rem; right: .9rem; z-index: 5; width: min(22rem, 36%); max-height: calc(100% - 1.8rem);
+  display: flex; flex-direction: column; padding: var(--e5) var(--e4) var(--e4) var(--e5);
+}
+.regiao-painel[hidden] { display: none; }
+.movimento-total .regiao-painel:not([hidden]) { animation: painel-entra 700ms var(--curva-pena) both 250ms; }
+@keyframes painel-entra { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+.regiao-painel__titulo { font-family: var(--f-titulo); font-weight: 700; font-size: 1.55rem; line-height: 1.1; margin: .2rem 0 var(--e4); color: var(--tinta); }
+.regiao-painel__lista { list-style: none; margin: 0; padding: 0 var(--e2) 0 0; overflow-y: auto; display: grid; gap: var(--e3); align-content: start; }
+.regiao-painel__lista a {
+  display: grid; grid-template-columns: 1.65rem minmax(0, 1fr); gap: var(--e3); align-items: start;
+  text-decoration: none; color: inherit; padding: var(--e3) var(--e2); border-top: 1px solid var(--linha);
+  transition: background var(--d-medio);
+}
+.regiao-painel__lista li:first-child a { border-top: 0; }
+.regiao-painel__lista a:hover, .regiao-painel__lista a:focus-visible, .regiao-painel__lista a.ativo { background: var(--papel-escuro); }
+.regiao-painel__n {
+  display: grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 50%; margin-top: .1rem;
+  font-family: var(--f-titulo); font-weight: 700; font-size: .85rem; color: var(--papel-claro); background: var(--tinta);
+}
+.regiao-painel__lista a.destaque-rota .regiao-painel__n { background: var(--lacre); }
+.regiao-painel__nome { display: block; font-family: var(--f-titulo); font-weight: 700; font-size: 1.08rem; line-height: 1.2; color: var(--tinta); }
+.regiao-painel__gancho { display: block; font-size: .93rem; line-height: 1.4; color: var(--texto-suave); margin-top: .2rem; }
+.regiao-painel__tipo { display: inline-block; margin-top: .35rem; font-family: var(--f-dado); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--lacre); }
+
+.movimento-calmo .mundo__tela { transition: none; }
+.movimento-calmo .selo-regiao__n::after { animation: none; display: none; }
+
+
+@media (max-width: 760px) {
+  .regioes {
+    display: flex; gap: var(--e2); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--e5); scrollbar-width: none;
+    margin: var(--e5) calc(-1 * var(--e5)) 0; padding: 0 var(--e5) .2rem;
+  }
+  .regioes::-webkit-scrollbar { display: none; }
+  .mundo-caixa { margin-top: var(--e3); }
+  .mundo { aspect-ratio: 4 / 3; }
+  .selo-regiao__nome { display: none; }
+  .ponto__nome { display: none; }
+  .mundo__legenda { left: .6rem; right: auto; }
+  .regiao-painel { position: relative; inset: auto; width: auto; max-height: none; margin-top: var(--e3); padding: var(--e4); }
+  .movimento-total .regiao-painel:not([hidden]) { animation-name: painel-sobe; }
+  @keyframes painel-sobe { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .regiao-painel__lista { overflow: visible; padding: 0; }
+}

@@ -1,0 +1,90 @@
+/* Páginas Sobre, Contato e Privacidade. Usa só os tokens e componentes do atlas.css. */
+
+/* ---------- SOBRE: abertura com o emblema no centro da rosa dos ventos */
+.sobre-abertura { position: relative; isolation: isolate; overflow: clip; padding: var(--e6) 0 var(--e7); }
+.sobre-abertura__selo { display: block; width: 13rem; height: 13rem; margin: 0 auto var(--e5); border-radius: 50%; border: 3px solid var(--papel-claro); box-shadow: 0 0 0 2px var(--dourado), 0 0 0 9px var(--papel), 0 0 0 10px rgba(184, 137, 58, .6), var(--sombra-funda); }
+.sobre-abertura__titulo { font-family: var(--f-titulo); font-weight: 700; color: var(--tinta); font-size: clamp(2.05rem, 4.2vw, 3.4rem); line-height: 1.1; letter-spacing: -.005em; max-width: 50rem; margin: .4rem auto 0; text-wrap: balance; }
+.sobre-abertura__titulo em { font-style: normal; color: var(--lacre); }
+.sobre-abertura__apoio { font-size: var(--t-3); line-height: 1.45; color: var(--texto-suave); max-width: 40rem; margin: var(--e4) auto 0; }
+
+.sobre-porque { background: rgba(246, 236, 214, .55); border-block: 1px solid var(--linha); }
+.sobre-porque__grade { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: var(--e7); align-items: center; }
+.sobre-porque__gravura { margin: 0; padding: 10px; }
+.sobre-porque__gravura img { display: block; width: 100%; height: auto; }
+.sobre-porque__grade > div > p:not(.meta) { max-width: var(--largura-texto); }
+
+.etapas { list-style: none; margin: var(--e6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e6); }
+.etapas li { text-align: center; }
+.etapas p { margin: var(--e3) auto 0; max-width: 19rem; font-size: 1.12rem; line-height: 1.5; color: var(--texto-suave); }
+.etapas__num { display: inline-grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; margin-bottom: var(--e4); font-family: var(--f-titulo); font-weight: 700; font-size: 1.15rem; color: var(--papel-claro); background: var(--lacre); box-shadow: 0 0 0 3px var(--papel-claro), 0 0 0 4px var(--dourado); }
+
+.sobre-guia { padding-top: 0; }
+.carta-guia { max-width: 52rem; margin: 0 auto; padding: var(--e7) var(--e7) var(--e6); text-align: center; }
+.carta-guia p { max-width: 40rem; margin-inline: auto; }
+.carta-guia__erro { border-top: 1px solid var(--linha); padding-top: var(--e4); margin-top: var(--e5); font-size: 1.08rem; color: var(--texto-suave); }
+.carta-guia__erro a { overflow-wrap: anywhere; }
+
+.sobre-redes { background: rgba(246, 236, 214, .55); border-block: 1px solid var(--linha); }
+.sobre-redes__apoio { max-width: 36rem; margin: var(--e3) auto var(--e5); color: var(--texto-suave); }
+.redes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e4); }
+.sobre-fim { margin: 0 0 var(--e7); }
+
+/* ---------- CONTATO: a carta sendo selada e os três assuntos */
+.contato-abertura { padding: var(--e7) 0 var(--e6); }
+.contato-abertura__grade { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--e7); align-items: center; }
+.contato-abertura__gravura { margin: 0; padding: 10px; }
+.contato-abertura__gravura img { display: block; width: 100%; height: auto; }
+.contato-abertura__titulo { font-family: var(--f-titulo); font-weight: 700; color: var(--tinta); font-size: clamp(2.1rem, 4.4vw, 3.5rem); line-height: 1.08; margin: .4rem 0 0; text-wrap: balance; }
+.contato-abertura__titulo em { font-style: normal; color: var(--lacre); }
+.contato-abertura__apoio { font-size: var(--t-3); line-height: 1.45; color: var(--texto-suave); margin: var(--e4) 0 0; text-wrap: pretty; }
+.contato-assuntos { padding-top: var(--e5); scroll-margin-top: 3rem; }
+.cartas-contato { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e5); }
+.carta-contato { display: flex; flex-direction: column; align-items: flex-start; padding: var(--e6) var(--e5) var(--e5); }
+.carta-contato h2 { margin: 0; }
+.carta-contato__texto { margin: var(--e3) 0 var(--e5); line-height: 1.5; text-wrap: pretty; }
+.carta-contato__acao { margin: auto 0 0; }
+.carta-contato__email { margin: var(--e4) 0 0; padding-top: var(--e3); border-top: 1px solid var(--linha); width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .8rem; font-size: 1rem; color: var(--texto-suave); }
+.carta-contato__email span { user-select: all; overflow-wrap: anywhere; }
+.copiar { font-family: var(--f-dado); font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--lacre); background: transparent; border: 0; border-bottom: 1px solid currentColor; padding: .35rem 0 .15rem; cursor: pointer; }
+.copiar:hover { color: var(--tinta); }
+.copiar.copiado { color: var(--terra-escura, #4F5D36); }
+
+/* respiro entre título e texto, e nada de palavra sozinha na última linha */
+.sobre .titulo-2 { text-wrap: balance; }
+.sobre-porque .titulo-2 + p, .carta-guia .titulo-2 + p { margin-top: var(--e4); }
+.sobre-abertura__apoio, .etapas p, .carta-guia p, .sobre-redes__apoio { text-wrap: balance; }
+
+/* ---------- PRIVACIDADE: uma coluna de leitura */
+.privacidade { padding: var(--e7) 0 var(--e8); }
+.privacidade__dentro { max-width: 46rem; }
+.privacidade__titulo { font-family: var(--f-titulo); font-size: var(--t-1); line-height: 1.1; margin: .3rem 0 0; }
+.privacidade__apoio { font-size: var(--t-3); line-height: 1.4; color: var(--texto-suave); margin: var(--e3) 0 var(--e5); }
+.resumo { list-style: none; margin: 0; padding: var(--e6); display: grid; gap: var(--e3); }
+.resumo li { position: relative; padding-left: 1.7rem; line-height: 1.4; }
+.resumo li::before { content: ''; position: absolute; left: .1rem; top: .42em; width: .6rem; height: .6rem; background: var(--lacre); transform: rotate(45deg); }
+.privacidade h2 { margin: var(--e7) 0 var(--e3); }
+.privacidade h2 + p, .privacidade p + p { margin-top: 0; }
+.privacidade p { text-wrap: pretty; }
+.privacidade a { overflow-wrap: anywhere; }
+
+@media (max-width: 1000px) { .cartas-contato { grid-template-columns: 1fr; max-width: 34rem; margin-inline: auto; } }
+@media (max-width: 860px) {
+  .contato-abertura { padding: var(--e5) 0; }
+  .contato-abertura__grade { grid-template-columns: 1fr; gap: var(--e5); }
+}
+@media (max-width: 960px) { .etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .sobre-abertura { padding: var(--e6) 0; }
+  .sobre-abertura__selo { width: 9.5rem; height: 9.5rem; }
+  .sobre-porque__grade { grid-template-columns: 1fr; gap: var(--e5); }
+  .sobre-porque__gravura { max-width: 19rem; margin: 0 auto; }
+  .carta-guia { padding: var(--e6) var(--e5) var(--e5); }
+  .redes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e4) var(--e3); }
+  .redes .botao { width: 100%; justify-content: center; padding-inline: .5em; }
+}
+@media (max-width: 480px) { .carta-contato__email { flex-wrap: nowrap; font-size: .95rem; gap: .5rem; } }
+@media (max-width: 560px) { .etapas { grid-template-columns: 1fr; } .resumo { padding: var(--e5); } .privacidade { padding-top: var(--e6); } }
+
+/* ---------- PÁGINA DE ERRO (404): o navio que saiu do mapa */
+.erro { min-height: 58vh; display: grid; align-items: center; }
+.erro__acoes { display: flex; flex-wrap: wrap; gap: var(--e3); margin: var(--e5) 0 0; }

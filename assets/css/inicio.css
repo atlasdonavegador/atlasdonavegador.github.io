@@ -1,0 +1,91 @@
+/* =========================================================================
+   Página inicial do Atlas do Navegador
+   Usa só os tokens e componentes do atlas.css (Design System).
+   ========================================================================= */
+
+/* ---------- ABERTURA: texto à esquerda, gravura do navegador à direita; as portas aparecem logo abaixo */
+.abertura-inicio { padding: var(--e6) 0 var(--e6); }
+.abertura-inicio__grade { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: var(--e7); align-items: center; }
+.abertura-inicio__titulo {
+  font-family: var(--f-titulo); font-weight: 700; color: var(--tinta); margin: .4rem 0 0;
+  font-size: clamp(2.2rem, 4.2vw, 3.7rem); line-height: 1.05; letter-spacing: -.005em;
+}
+.abertura-inicio__titulo em { font-style: normal; color: var(--lacre); }
+.abertura-inicio__apoio { font-size: var(--t-3); line-height: 1.4; color: var(--texto-suave); margin: var(--e4) 0 0; max-width: 34rem; }
+.abertura-inicio__acoes { display: flex; flex-wrap: wrap; gap: var(--e3); margin: var(--e6) 0 0; }
+.abertura-inicio__gravura { margin: 0; padding: 10px; justify-self: end; width: min(100%, 28rem); }
+.abertura-inicio__gravura img { display: block; width: 100%; height: auto; max-height: 62vh; object-fit: cover; object-position: 50% 40%; border: 1px solid var(--linha); }
+
+/* ---------- PORTAS: o que você encontra no Atlas */
+.portas { background: rgba(246, 236, 214, .55); border-block: 1px solid var(--linha); }
+.inicio .secao.portas { padding-top: var(--e6); }
+.portas__cabeca { max-width: 46rem; }
+.portas__apoio { font-size: 1.12rem; line-height: 1.5; color: var(--texto-suave); margin: var(--e3) 0 0; }
+.portas__grade { list-style: none; margin: 0 0 var(--e6); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e5); }
+.portas__grade > li { display: flex; }
+.porta { flex: 1; }
+.porta__gravura { aspect-ratio: 4 / 3; overflow: hidden; margin: 10px 10px 0; border: 1px solid var(--linha); }
+.porta__gravura img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.6s var(--curva-pena); }
+.porta:hover .porta__gravura img { transform: scale(1.05); }
+.porta__corpo { position: relative; flex: 1; display: flex; flex-direction: column; padding: var(--e5) var(--e5) var(--e5); }
+.porta__num {
+  position: absolute; top: 0; right: var(--e4); transform: translateY(-50%);
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  font-family: var(--f-titulo); font-weight: 700; font-size: .95rem; color: var(--papel-claro);
+  background: var(--lacre); box-shadow: 0 0 0 3px var(--papel-claro), 0 0 0 4px var(--dourado);
+}
+.porta__titulo { font-family: var(--f-titulo); font-weight: 700; font-size: 1.45rem; line-height: 1.12; margin: .3rem 0 .5rem; color: var(--tinta); }
+.porta__texto { font-size: 1rem; line-height: 1.45; color: var(--texto-suave); margin: 0 0 var(--e4); flex: 1; }
+.porta__acao {
+  align-self: flex-start; font-family: var(--f-dado); font-size: .76rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--lacre); border-bottom: 1px solid currentColor; padding-bottom: .15rem;
+}
+
+.inicio .secao { padding: var(--e7) 0; }
+.cabeca-secao { margin-bottom: var(--e6); }
+.cabeca-secao .titulo-2 { margin-top: .3rem; }
+
+/* ---------- TRÊS JEITOS */
+.jeitos { position: relative; isolation: isolate; overflow: hidden; background: rgba(246, 236, 214, .55); border-block: 1px solid var(--linha); }
+.jeitos__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e6); }
+.jeitos__lista li { text-align: center; padding: 0 var(--e3); }
+.jeitos__num {
+  display: inline-grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; margin-bottom: var(--e4);
+  font-family: var(--f-titulo); font-weight: 700; font-size: 1.15rem; color: var(--papel-claro);
+  background: var(--lacre); box-shadow: 0 0 0 3px var(--papel-claro), 0 0 0 4px var(--dourado);
+}
+.jeitos__lista p { margin: var(--e3) auto 0; max-width: 20rem; color: var(--texto-suave); }
+.jeitos__link {
+  display: inline-block; margin-top: var(--e4); font-family: var(--f-dado); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--lacre); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .15rem;
+}
+.jeitos__link:hover { color: var(--tinta); }
+
+/* ---------- Telas menores */
+@media (max-width: 1100px) and (min-width: 761px) {
+  .portas__grade { gap: var(--e4); }
+  .porta__corpo { padding: var(--e5) var(--e4) var(--e4); }
+}
+
+@media (max-width: 760px) {
+  .abertura-inicio { padding: var(--e5) 0 var(--e6); }
+  .abertura-inicio__grade { grid-template-columns: 1fr; gap: var(--e5); }
+  .abertura-inicio__titulo { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+  .abertura-inicio__apoio { font-size: 1.06rem; }
+  .abertura-inicio__acoes { margin-top: var(--e5); }
+  .abertura-inicio__acoes .botao { flex: 1 1 auto; text-align: center; }
+  .abertura-inicio__gravura { justify-self: stretch; width: 100%; padding: 8px; }
+  .abertura-inicio__gravura img { aspect-ratio: 16 / 10; max-height: none; object-position: 50% 45%; }
+  .jeitos__lista { grid-template-columns: 1fr; }
+  /* no celular, as três portas viram faixas: gravura à esquerda, título e link à direita (a seção inteira cabe numa tela) */
+  .portas__apoio { font-size: 1.02rem; }
+  .portas__grade { grid-template-columns: 1fr; gap: var(--e4); }
+  .porta { display: grid; grid-template-columns: 44% 1fr; align-items: center; }
+  .porta__gravura { margin: 6px 0 6px 6px; }
+  .porta__corpo { position: static; justify-content: center; padding: var(--e3) var(--e4); }
+  .porta__num { width: 1.9rem; height: 1.9rem; font-size: .76rem; right: var(--e4); }
+  .porta .meta, .porta__texto { display: none; }
+  .porta__titulo { font-size: 1.3rem; margin: 0 0 var(--e3); }
+  .porta__acao { font-size: .7rem; letter-spacing: .08em; }
+  .jeitos__lista { gap: var(--e7); }
+}
