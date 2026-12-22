@@ -5,7 +5,6 @@
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
-  var calmo = document.documentElement.classList.contains('movimento-calmo');
 
   var ESTILOS = { sepia: 'url(#h-sepia)', lacre: 'url(#h-lacre)', terra: 'url(#h-terra)', tinta: 'rgba(58,38,22,.28)', claro: '#F3E9D2' };
 
@@ -95,11 +94,11 @@
     this.pulsoEm = null;
     var self = this;
     window.addEventListener('resize', function () {
-      self.tracejar(self.vb); self.recortar(self.vb, self.vb); self.escala();
+      self.recortar(self.vb, self.vb);
       var E = self.atual && D.estados[self.atual];
-      if (E) { var some = self.encaixar(E, D.vistas[E.vista]); (E.rotulos || []).forEach(function (id) { if (self.m.rotulos[id]) self.m.rotulos[id].classList.toggle('visivel', !some[id]); }); }
+      if (E) { var some = self.encaixar(E, D.vistas[E.vista]); (E.rotulos || []).forEach(function (id) { if (self.m.rotulos[id]) self.m.rotulos[id].classList.toggle('visivel', !some[id]); }); Object.keys(self.desvios).forEach(function (id) { self.desvios[id][0] = self.desvios[id][1]; }); }
+      self.escala();
     });
-    this.tracejar(this.vb);
     this.escala();
   }
 
@@ -111,9 +110,19 @@
     var w = this.quadro.clientWidth || 600, h = this.quadro.clientHeight || 600;
     var s = Math.max(this.vb[2] / w, this.vb[3] / h);
     this.s = s;
+    /* com espessura fixa na tela (non-scaling-stroke), o Chrome mede o tracejado em pixels: no zoom forte, o traço de comprimento 1 cobria só parte da linha.
+       Fica só na camada das linhas: na figura inteira, recalculava o estilo do mapa todo a cada quadro */
+    this.m.camadas.linhas.style.setProperty('--traco', Math.max(1, 1 / s).toFixed(3));
     var px = w < 520 ? 10.5 : 12.5, m = this.m, D = this.D;
     m.camadas.rotulos.style.fontSize = (px * s / m.K) + 'px';
     m.camadas.rotulos.style.strokeWidth = (px * s * .42 / m.K) + 'px';
+    var dv = this.desvios, pr = this.prog === undefined ? 1 : this.prog;
+    if (dv) Object.keys(dv).forEach(function (id) {
+      var t = m.rotulos[id], o = dv[id], r = D.rotulos[id];
+      if (t.style.display === 'none') return;
+      t.setAttribute('x', (r[0] + (o[0][0] + (o[1][0] - o[0][0]) * pr) * s) / m.K);
+      t.setAttribute('y', (r[1] + (o[0][1] + (o[1][1] - o[0][1]) * pr) * s) / m.K);
+    });
     m.raios.forEach(function (c) { c[0].setAttribute('r', c[1] * s); c[0].setAttribute('stroke-width', 1.2 * s); });
     Object.keys(m.setas).forEach(function (k) {
       var a = D.linhas[k].seta;
@@ -122,13 +131,12 @@
     Object.keys(m.linhas).forEach(function (k) {
       if (D.linhas[k].tipo === 'tracejada') m.linhas[k].style.strokeDasharray = (5 * s) + ' ' + (5 * s);
     });
-    /* a hachura só é refeita quando a diferença aparece */
-    if (!this.sHachura || Math.abs(s / this.sHachura - 1) > .07 || !this.movendo) { this.sHachura = s; m.padroes.forEach(function (q) {
+    m.padroes.forEach(function (q) {
       var p = q[0], t = q[1] * s, r = p.children;
       p.setAttribute('width', t); p.setAttribute('height', t);
       r[0].setAttribute('width', t); r[0].setAttribute('height', t);
       r[1].setAttribute('width', t * q[2]); r[1].setAttribute('height', t);
-    }); }
+    });
     if (this.pulsoEm) {
       [m.pulso, m.pulsoCentro].forEach(function (c) { c.setAttribute('cx', this.pulsoEm[0]); c.setAttribute('cy', this.pulsoEm[1]); }, this);
     }
@@ -149,34 +157,25 @@
     });
   };
 
-  /* com espessura fixa na tela (non-scaling-stroke), o Chrome mede o tracejado em pixels: no zoom forte, o traço de comprimento 1 cobria só parte da linha.
-     O valor é fixado uma vez por movimento: mudar a cada quadro recalculava o estilo do mapa inteiro. */
-  Mapa.prototype.tracejar = function (a, b) {
-    var w = this.quadro.clientWidth || 600, h = this.quadro.clientHeight || 600, t = 1;
-    [a, b || a].forEach(function (v) { t = Math.max(t, 1 / Math.max(v[2] / w, v[3] / h)); });
-    t = t.toFixed(3);
-    if (t !== this.traco) { this.traco = t; this.m.camadas.linhas.style.setProperty('--traco', t); }
-  };
-
   Mapa.prototype.irPara = function (alvo) {
-    var estreito = window.innerWidth <= 860, self = this, de = this.vb.slice(), dur = calmo ? 0 : estreito ? 1200 : 1500, t0 = null, ult = 0;
+    /* a câmera é contínua: todos os quadros, junto com o dedo, também no celular (o usuário quer este movimento; não limitar nem adiar) */
+    var self = this, de = this.vb.slice(), dur = 1500, t0 = null;
     cancelAnimationFrame(this._raf);
     /* mesma vista: a câmera não tem para onde ir (antes, redesenhava o mapa por 1,5 s à toa) */
-    if (de.every(function (v, i) { return Math.abs(v - alvo[i]) < alvo[2] * 1e-4; })) { this.recortar(alvo, alvo); this.tracejar(alvo); return; }
-    this.recortar(de, alvo); this.tracejar(de, alvo);
+    if (de.every(function (v, i) { return Math.abs(v - alvo[i]) < alvo[2] * 1e-4; }) && !this.nomesAndam) { this.prog = 1; this.recortar(alvo, alvo); return; }
+    this.prog = 0;
+    this.recortar(de, alvo);
     function quadro(t) {
       if (!t0) t0 = t;
       var p = dur ? Math.min(1, (t - t0) / dur) : 1;
-      if (estreito && p < 1 && t - ult < 30) { self._raf = requestAnimationFrame(quadro); return; }   /* no celular, 30 quadros por segundo bastam para a câmera */
-      ult = t;
       var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       var wz = Math.exp(Math.log(de[2]) + (Math.log(alvo[2]) - Math.log(de[2])) * e);
       var hz = wz * (de[3] + (alvo[3] - de[3]) * e) / (de[2] + (alvo[2] - de[2]) * e);
       var cx = de[0] + de[2] / 2 + ((alvo[0] + alvo[2] / 2) - (de[0] + de[2] / 2)) * e;
       var cy = de[1] + de[3] / 2 + ((alvo[1] + alvo[3] / 2) - (de[1] + de[3] / 2)) * e;
       self.vb = [cx - wz / 2, cy - hz / 2, wz, hz];
+      self.prog = e;
       self.m.svg.setAttribute('viewBox', self.vb.map(function (v) { return v.toFixed(3); }).join(' '));
-      self.movendo = p < 1;
       self.escala();
       if (p < 1) self._raf = requestAnimationFrame(quadro); else self.recortar(alvo, alvo);
     }
@@ -216,6 +215,7 @@
   Mapa.prototype.encaixar = function (E, vista) {
     var m = this.m, D = this.D, w = this.quadro.clientWidth || 600, h = this.quadro.clientHeight || 600;
     var s = Math.max(vista[2] / w, vista[3] / h), px = w < 520 ? 10.5 : 12.5, borda = 11, some = {};
+    var desvios = this.desvios = this.desvios || {}, prog = this.prog === undefined ? 1 : this.prog, anda = false;
     var cx = vista[0] + vista[2] / 2, cy = vista[1] + vista[3] / 2;
     var fonte = parseFloat(m.camadas.rotulos.style.fontSize) || 1, postos = [];
     if (E.contador && this.contadorBox) {
@@ -251,9 +251,12 @@
       testar(0, 0);   /* quase sempre o lugar original já serve */
       if (melhor[0] > 20) for (var dy = -99; dy <= 99; dy += 3) for (var dx = -120; dx <= 120; dx += 8) testar(dx, dy);
       postos.push([melhor[1] - mw, melhor[2] - mh, melhor[1] + mw, melhor[2] + mh]);
-      t.setAttribute('x', ((melhor[1] - w / 2) * s + cx) / m.K);
-      t.setAttribute('y', ((melhor[2] - h / 2) * s + cy) / m.K);
+      /* o desvio vale em pixels e muda aos poucos com a câmera: um nome que já estava na tela não pula de lugar */
+      var o = desvios[id], novo = [melhor[1] - x, melhor[2] - y], agora = o && t.classList.contains('visivel') ? [o[0][0] + (o[1][0] - o[0][0]) * prog, o[0][1] + (o[1][1] - o[0][1]) * prog] : novo;
+      if (Math.abs(agora[0] - novo[0]) + Math.abs(agora[1] - novo[1]) > .5) anda = true;
+      desvios[id] = [agora, novo];
     });
+    this.nomesAndam = anda;
     return some;
   };
 
@@ -263,7 +266,7 @@
     var anterior = this.atual;
     this.atual = nome;
     var m = this.m, D = this.D, self = this;
-    this.irPara(D.vistas[E.vista]);
+    this.recortar(this.vb, D.vistas[E.vista]);
 
     // áreas: acendem na ordem da lista (uma a uma se seq)
     var ligadas = {};
@@ -279,10 +282,10 @@
     });
 
     // linhas: as que já estavam ficam; as novas se desenham uma depois da outra
-    var lin = E.linhas || {}, novas = 0, base = anterior ? 350 : 200;
+    var lin = E.linhas || {}, novas = 0, base = anterior ? 700 : 300;
     Object.keys(m.linhas).forEach(function (k) {
       var modo = lin[k] || 'oculto', ln = m.linhas[k], atraso = 0;
-      if (modo === 'desenhar' && !ln.classList.contains('desenhada')) { atraso = base + novas * 500; novas++; }
+      if (modo === 'desenhar' && !ln.classList.contains('desenhada')) { atraso = base + novas * 750; novas++; }
       modoLinha(ln, modo, atraso);
       if (m.setas[k]) {
         var mostra = modo === 'desenhar' || modo === 'fixo' || modo === 'redesenhar';
@@ -305,7 +308,7 @@
     // rótulos sobem um a um
     Object.keys(m.rotulos).forEach(function (id) {
       var i = (E.rotulos || []).indexOf(id), t = m.rotulos[id];
-      t.style.transitionDelay = i >= 0 ? (400 + i * 110) + 'ms' : '0ms';
+      t.style.transitionDelay = i >= 0 ? (900 + i * 220) + 'ms' : '0ms';
       t.classList.toggle('visivel', i >= 0 && !some[id]);
       clearTimeout(t._some);   /* nome apagado sai do cálculo do mapa depois de sumir */
       if (!t.classList.contains('visivel')) t._some = setTimeout(function () { t.style.display = 'none'; }, 750);
@@ -319,14 +322,12 @@
         var num = box.querySelector('.contador__numero');
         num.setAttribute('data-casas', String((String(E.contador[0]).split('.')[1] || '').length));   /* 8,5 */
         box.classList.add('ativo');
-        if (window.Atlas) window.Atlas.contar(num, E.contador[0], 1000); else num.textContent = E.contador[0];
+        if (window.Atlas) window.Atlas.contar(num, E.contador[0], 1700); else num.textContent = E.contador[0];
       } else box.classList.remove('ativo');
     }
+    this.irPara(D.vistas[E.vista]);
     this.escala();
   };
-
-  /* no celular, o mapa espera a página assentar na parte nova: um movimento de cada vez */
-  function depois(f) { if (window.Atlas && window.Atlas.depois) window.Atlas.depois(f); else f(); }
 
   function iniciar() {
     var dados = window.ATLAS_MAPAS || {};
@@ -341,7 +342,7 @@
       if (!('IntersectionObserver' in window)) return;
       var estreito = window.matchMedia('(max-width: 860px)').matches;
       var io = new IntersectionObserver(function (ent) {
-        ent.forEach(function (e) { if (e.isIntersecting) depois(function () { mapa.aplicar(e.target.getAttribute('data-estado')); }); });
+        ent.forEach(function (e) { if (e.isIntersecting) mapa.aplicar(e.target.getAttribute('data-estado')); });
       }, { rootMargin: estreito ? '-58% 0px -30% 0px' : '-45% 0px -45% 0px' });
       passos.forEach(function (p) { io.observe(p); });
     });

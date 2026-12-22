@@ -5,7 +5,6 @@
   'use strict';
   var D = window.ATLAS_MAPA_MURO;
   var NS = 'http://www.w3.org/2000/svg';
-  var calmo = document.documentElement.classList.contains('movimento-calmo');
 
   // mesma projeção do gerador (_build/gerar_mapa_muro.py)
   var LON0 = 2.0, LAT0 = 56.6, K = 146.0, COS = Math.cos(51.5 * Math.PI / 180);
@@ -178,14 +177,12 @@
   };
 
   Mapa.prototype.irPara = function (alvo) {
-    var self = this, de = this.vb.slice(), dur = calmo ? 0 : 1500, t0 = null, estreito = window.innerWidth <= 860, ult = 0;
+    var self = this, de = this.vb.slice(), dur = 1500, t0 = null;
     cancelAnimationFrame(this._raf);
     if (de.every(function (v, i) { return Math.abs(v - alvo[i]) < alvo[2] * 1e-4; })) return;   /* mesma vista: nada a mover */
     function quadro(t) {
       if (!t0) t0 = t;
       var p = dur ? Math.min(1, (t - t0) / dur) : 1;
-      if (estreito && p < 1 && t - ult < 30) { self._raf = requestAnimationFrame(quadro); return; }
-      ult = t;
       var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       // zoom em escala logarítmica: a câmera não "pula" quando aproxima muito
       var wz = Math.exp(Math.log(de[2]) + (Math.log(alvo[2]) - Math.log(de[2])) * e);
@@ -298,7 +295,7 @@
   Mapa.prototype.loopAvioes = function () {
     var self = this, P = D.pontos;
     function q(t) {
-      if (self.avioesAtivos && !calmo) {
+      if (self.avioesAtivos) {
         self.m.avioes.forEach(function (a) {
           var f = ((t / 5200) + a.fase) % 1, o = P[a.c];
           a.n.setAttribute('cx', o[0] + (P.berlim[0] - o[0]) * f);
@@ -324,7 +321,7 @@
     if (!('IntersectionObserver' in window)) return;
     var estreito = window.matchMedia('(max-width: 860px)').matches;
     var io = new IntersectionObserver(function (ent) {
-      ent.forEach(function (e) { if (e.isIntersecting) { var f = function () { mapa.aplicar(e.target.getAttribute('data-estado')); }; if (window.Atlas && window.Atlas.depois) window.Atlas.depois(f); else f(); } });
+      ent.forEach(function (e) { if (e.isIntersecting) mapa.aplicar(e.target.getAttribute('data-estado')); });
     }, { rootMargin: estreito ? '-58% 0px -30% 0px' : '-45% 0px -45% 0px' });
     passos.forEach(function (p) { io.observe(p); });
   }
