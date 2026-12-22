@@ -178,11 +178,14 @@
   };
 
   Mapa.prototype.irPara = function (alvo) {
-    var self = this, de = this.vb.slice(), dur = calmo ? 0 : 1500, t0 = null;
+    var self = this, de = this.vb.slice(), dur = calmo ? 0 : 1500, t0 = null, estreito = window.innerWidth <= 860, ult = 0;
     cancelAnimationFrame(this._raf);
+    if (de.every(function (v, i) { return Math.abs(v - alvo[i]) < alvo[2] * 1e-4; })) return;   /* mesma vista: nada a mover */
     function quadro(t) {
       if (!t0) t0 = t;
       var p = dur ? Math.min(1, (t - t0) / dur) : 1;
+      if (estreito && p < 1 && t - ult < 30) { self._raf = requestAnimationFrame(quadro); return; }
+      ult = t;
       var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       // zoom em escala logarítmica: a câmera não "pula" quando aproxima muito
       var wz = Math.exp(Math.log(de[2]) + (Math.log(alvo[2]) - Math.log(de[2])) * e);
@@ -213,6 +216,7 @@
       if (!ln.classList.contains('desenhada')) { ln.style.transition = 'none'; ln.classList.add('desenhada'); void ln.getBoundingClientRect(); ln.style.transition = ''; }
       ln.classList.remove('desenhada'); ln.classList.add('apagada');
     } else {
+      if (!ln.classList.contains('desenhada') && !ln.classList.contains('apagada')) return;
       ln.style.transition = 'none'; ln.classList.remove('desenhada', 'apagada');
       void ln.getBoundingClientRect(); ln.style.transition = '';
     }
@@ -320,7 +324,7 @@
     if (!('IntersectionObserver' in window)) return;
     var estreito = window.matchMedia('(max-width: 860px)').matches;
     var io = new IntersectionObserver(function (ent) {
-      ent.forEach(function (e) { if (e.isIntersecting) mapa.aplicar(e.target.getAttribute('data-estado')); });
+      ent.forEach(function (e) { if (e.isIntersecting) { var f = function () { mapa.aplicar(e.target.getAttribute('data-estado')); }; if (window.Atlas && window.Atlas.depois) window.Atlas.depois(f); else f(); } });
     }, { rootMargin: estreito ? '-58% 0px -30% 0px' : '-45% 0px -45% 0px' });
     passos.forEach(function (p) { io.observe(p); });
   }

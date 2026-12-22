@@ -32,6 +32,7 @@
     if (dt > 0) veloz = dt > 200 ? 0 : Math.abs(y - yAntes) / dt;
     yAntes = y; tAntes = t;
   }, { passive: true });
+  var guiado = false;    /* dedo ou ajuste automático movendo a leitura */
   var guiando = false;   /* a página está indo sozinha para a próxima parte: as letras surgem normalmente */
   function rapido() { return !guiando && veloz > 2.2 && performance.now() - tAntes < 150; }   /* px por milissegundo */
 
@@ -279,7 +280,7 @@
     });
   }
 
-  window.Atlas = { observar: observar, revelar: revelar, contar: contar, calmo: calmo };
+  window.Atlas = { observar: observar, revelar: revelar, contar: contar, calmo: calmo, depois: depois };
   /* ---------- Fileira de episódios: as setas passam um card por vez e somem se tudo cabe na tela */
   function fileiras() {
     document.querySelectorAll('[data-fileira]').forEach(function (f) {
@@ -387,6 +388,9 @@
   /* ---------- Leitura no celular: um deslize de dedo = uma parte, com qualquer força
      O encaixe do navegador (scroll-snap) deixa passar várias partes quando o impulso é grande. Aqui o dedo move a página
      só até a parte vizinha. Na primeira parte para cima e na última para baixo, a rolagem volta a ser a normal. */
+  var espera = null;
+  function depois(f) { if (guiado) espera = f; else f(); }
+  function assentou() { guiado = false; if (espera) { var f = espera; espera = null; requestAnimationFrame(f); } }
   function umaPorVez() {
     var passos = Array.prototype.slice.call(document.querySelectorAll('.rolagem .passo'));
     if (!passos.length || !('ontouchstart' in window)) return;
@@ -416,7 +420,7 @@
         var p = Math.min(1, (t - t0) / dur);
         rolar(de + (ate - de) * (1 - Math.pow(1 - p, 3)));
         if (p < 1) { quadro = requestAnimationFrame(passo); return; }
-        quadro = 0; destino = null; guiando = false; encaixe(true);
+        quadro = 0; destino = null; guiando = false; encaixe(true); assentou();
       });
     }
 
@@ -440,7 +444,8 @@
       if (g.meu === null) {
         var saindo = (g.base === u && dy > 0) || (g.base === 0 && dy < 0);
         g.meu = g.base >= 0 && !saindo && e.cancelable && Math.abs(dy) >= Math.abs(g.x - t.clientX);
-        if (g.meu) { parar(); encaixe(false); } else {
+        if (g.meu) { parar(); encaixe(false); guiado = true; } else {
+          assentou();
           if (quadro) { parar(); destino = null; guiando = false; }
           /* saindo da leitura (ou ainda perto dela, indo embora), o encaixe não puxa a pessoa de volta */
           var antes = g.y0 < paradas[0], longe = antes ? paradas[0] - g.y0 : g.y0 - paradas[u];
