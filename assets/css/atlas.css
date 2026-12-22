@@ -152,7 +152,7 @@ p { margin: 0 0 1em; }
 .fita--lacre .sep, .fita--terra .sep { color: var(--dourado); }
 /* desenrola do centro para os lados */
 .js .fita[data-anim] { transform: scaleX(0); color: transparent; }
-.js .fita[data-anim].visivel { animation: fita-abre .7s var(--curva-pena) forwards, fita-texto .35s .45s forwards; }
+.js .fita[data-anim].visivel { animation: fita-abre .45s var(--curva-pena) forwards, fita-texto .25s .25s forwards; }
 @keyframes fita-abre { to { transform: scaleX(1); } }
 @keyframes fita-texto { to { color: var(--cor-texto-fita); } }
 
@@ -171,10 +171,10 @@ p { margin: 0 0 1em; }
   border: 1.5px solid rgba(246, 236, 214, .55); box-shadow: inset 0 0 0 3px rgba(110, 27, 28, .5);
 }
 .selo__ano { font-size: calc(var(--tam) * .26); letter-spacing: .02em; position: relative; }
-.selo__rotulo { display: block; font-size: calc(var(--tam) * .1); letter-spacing: .1em; text-transform: uppercase; margin: .4em auto 0; max-width: 4.4em; line-height: 1.15; font-weight: 700; position: relative; }
+.selo__rotulo { display: block; font-size: calc(var(--tam) * .1 * var(--rotulo, 1)); letter-spacing: .06em; text-transform: uppercase; margin: .4em auto 0; max-width: 4.4em; line-height: 1.15; font-weight: 700; position: relative; }
 .selo--pequeno { --tam: 4.2rem; }
 .js .selo[data-anim] { opacity: 0; }
-.js .selo[data-anim].visivel { animation: selo-bate .75s var(--curva-selo) forwards; }
+.js .selo[data-anim].visivel { animation: selo-bate .5s var(--curva-selo) forwards; }
 @keyframes selo-bate {
   0% { opacity: 0; transform: scale(1.9) rotate(-14deg); }
   55% { opacity: 1; transform: scale(.92) rotate(2deg); }
@@ -389,7 +389,7 @@ p { margin: 0 0 1em; }
 .mapa-vivo__contador { position: absolute; left: 1.4rem; top: 1.2rem; z-index: 2; text-align: left; pointer-events: none; opacity: 0; transform: translateY(10px); transition: opacity var(--d-medio), transform var(--d-medio) var(--curva-pena); }
 .mapa-vivo__contador.ativo { opacity: 1; transform: none; }
 .mapa-vivo__contador .contador { text-shadow: 0 0 2px var(--papel), 0 0 8px var(--papel), 0 0 16px var(--papel); }
-.mapa-vivo__contador .contador__unidade { text-shadow: 0 0 2px var(--papel), 0 0 6px var(--papel); }
+.mapa-vivo__contador .contador__unidade { font-size: .23em; letter-spacing: .12em; text-shadow: 0 0 2px var(--papel), 0 0 6px var(--papel); }
 
 /* elementos do SVG */
 .m-pais { fill: var(--papel-claro); stroke: var(--sepia); stroke-width: .7; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
@@ -438,24 +438,57 @@ p { margin: 0 0 1em; }
 .rolagem { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: var(--e7); max-width: var(--largura-site); margin: 0 auto; padding: 0 var(--e5); }
 .rolagem__mapa { position: sticky; top: 76px; height: calc(100vh - 100px); height: calc(100svh - 100px); padding-bottom: var(--e3); }
 .rolagem__passos { padding: 12vh 0 30vh; }
-.passo { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; }
-.passo__caixa { background: rgba(246, 236, 214, .94); padding: var(--e5) var(--e6) var(--e4); border-left: 3px solid var(--dourado); box-shadow: var(--sombra-papel); }
-.passo__caixa > :last-child { margin-bottom: 0; }
-.passo__selo { display: flex; justify-content: flex-start; margin: -2.6rem 0 var(--e3) -1rem; }
-.passo .gravura { margin: 0 0 var(--e4); }
+.passo { min-height: 84vh; padding: 5vh 0; display: flex; flex-direction: column; justify-content: center; }
+/* a gravura vem primeiro no código (no celular o texto corre ao lado dela); aqui a ordem de leitura volta com .antes */
+.passo__caixa { display: flex; flex-direction: column; gap: var(--e4); background: rgba(246, 236, 214, .94); padding: var(--e5) var(--e6); border-left: 3px solid var(--dourado); box-shadow: var(--sombra-papel); }
+.passo__caixa > * { margin: 0; }
+.passo__caixa > .antes { order: -1; }
+.passo__caixa > .passo__selo { order: -2; display: flex; justify-content: flex-start; margin: -3.2rem 0 0 -1rem; }
+.passo__selo .selo { --tam: 7rem; }
 .passo .gravura img { max-height: 46vh; width: auto; margin: 0 auto; }
 @media (max-width: 860px) {
-  .rolagem { grid-template-columns: 1fr; gap: 0; padding: 0 var(--e4); }
-  .rolagem__mapa { top: 58px; height: 44vh; height: 44svh; z-index: 8; box-shadow: 0 10px 14px -10px rgba(58, 38, 22, .45); padding-bottom: 0; margin: 0 calc(-1 * var(--e4)); background: var(--papel); }
-  .mapa-vivo__legenda { padding: .4rem var(--e4); font-size: .7rem; min-height: 0; background: var(--papel); border-bottom: 1px solid var(--linha); }
-  .rolagem__passos { padding: 4vh 0 20vh; position: relative; z-index: 1; }
-  .passo { min-height: 64vh; justify-content: flex-start; padding-top: 6vh; }
-  .passo__caixa { padding: var(--e5) var(--e5) var(--e4); }
-  .passo .gravura img { max-height: 34vh; }
+  /* cada parte da leitura ocupa exatamente o que sobra embaixo do mapa: imagem e texto inteiros na tela
+     (a parada ao rolar está em historia.css) */
+  .rolagem { --topo: var(--altura-cabecalho, 58px); --alto-mapa: 36vh; --alto-parte: calc(100vh - var(--topo) - var(--alto-mapa)); grid-template-columns: 1fr; gap: 0; padding: 0 .75rem; }
+  @supports (height: 1svh) { .rolagem { --alto-mapa: 36svh; --alto-parte: calc(100svh - var(--topo) - var(--alto-mapa)); } }
+  .rolagem__mapa { top: var(--topo); height: var(--alto-mapa); z-index: 8; box-shadow: 0 10px 14px -10px rgba(58, 38, 22, .45); padding-bottom: 0; margin: 0 -.75rem; background: var(--papel); }
+  .mapa-vivo__legenda { padding: .35rem 1rem; font-size: .68rem; line-height: 1.35; letter-spacing: .06em; min-height: 0; background: var(--papel); border-bottom: 1px solid var(--linha); }
+  .rolagem__passos { padding: 0; position: relative; z-index: 1; max-width: none; }
+  .passo { min-height: var(--alto-parte); padding: .6rem 0; }
+  .passo__caixa { display: flow-root; padding: .9rem; font-size: 1.08rem; line-height: 1.4; }
+  .passo__caixa > p { margin: 0 0 .55em; }
+  .passo__caixa > p:last-child { margin-bottom: 0; }
+  .passo__caixa > .passo__selo { margin: 0 0 .5rem; }
+  /* selo menor só com o ano; o rótulo sai para o lado, em letra legível */
+  .passo__selo .selo { --tam: 3.9rem; }
+  .passo__selo .selo__ano { font-size: calc(var(--tam) * .3); }
+  .passo__selo .selo__rotulo { position: absolute; left: calc(100% + .45rem); top: 50%; translate: 0 -50%; width: max-content; max-width: 5.6rem; margin: 0; text-align: left; font-size: .74rem; letter-spacing: .02em; line-height: 1.15; color: var(--lacre); text-shadow: none; }
+  .passo__caixa--foto { --foto: 45%; }
+  .passo__caixa--curto { --foto: 50%; font-size: 1.2rem; }
+  .passo__caixa--longo { --foto: 40%; font-size: 1.02rem; }
+  .passo__caixa--foto > .gravura { float: left; width: var(--foto); margin: .2rem .85rem .35rem 0; }
+  .passo .gravura img { width: 100%; height: auto; max-height: calc(var(--alto-parte) - 3.4rem); object-fit: cover; margin: 0; }
+  .passo__caixa--foto:has(.passo__selo) { --foto: 42%; }
+  .passo__caixa--curto:has(.passo__selo) { --foto: 46%; font-size: 1.12rem; }
+  .passo__caixa--longo:has(.passo__selo) { --foto: 38%; }
+  .passo .gravura figcaption { display: none; }
   .mapa-vivo__contador { left: .9rem; top: .6rem; }
   .mapa-vivo__contador .contador { font-size: 1.9rem; }
   .mapa-vivo__contador .contador__unidade { font-size: .32em; margin-top: .25em; }
 }
+/* .tela-baixa e .tela-alta vêm do atlas.js, pela altura com a barra do navegador aberta (não muda enquanto se rola) */
+@media (max-width: 860px) {
+  .tela-baixa .rolagem { --alto-mapa: 32vh; }
+  @supports (height: 1svh) { .tela-baixa .rolagem { --alto-mapa: 32svh; } }
+  .tela-baixa .passo { padding: .35rem 0; }
+  .tela-baixa .passo .passo__caixa { padding: .7rem .8rem; font-size: 1rem; line-height: 1.32; --foto: 38%; }
+  .tela-baixa .passo__selo .selo { --tam: 3.4rem; }
+  .tela-baixa .passo .gravura img { max-height: calc(var(--alto-parte) - 2.6rem); }
+  .tela-alta .passo .passo__caixa { font-size: 1.16rem; --foto: 47%; }
+  .tela-alta .passo .passo__caixa--curto { font-size: 1.2rem; --foto: 50%; }
+  .tela-alta .passo .passo__caixa--longo { font-size: 1.1rem; --foto: 43%; }
+}
+@media (max-width: 380px) { .menu-botao { padding-left: .7rem; padding-right: .7rem; letter-spacing: .06em; } }
 
 
 /* ---------- Estrutura de página */
@@ -496,8 +529,8 @@ p { margin: 0 0 1em; }
 /* ---------- Surgir: fade + desfoque + sobe, em cascata (--i) */
 .js [data-surge], .js .revela {
   opacity: 0; filter: blur(4px); transform: translate3d(0, 28px, 0);
-  transition: opacity 1.1s var(--curva-pena), filter 1.1s var(--curva-pena), transform 1.2s var(--curva-pena), clip-path 1.4s var(--curva-pena);
-  transition-delay: calc(var(--i, 0) * 120ms + var(--atraso, 0ms));
+  transition: opacity .45s var(--curva-pena), filter .45s var(--curva-pena), transform .5s var(--curva-pena), clip-path .6s var(--curva-pena);
+  transition-delay: calc(var(--i, 0) * 50ms + var(--atraso, 0ms));
 }
 .js [data-surge="esquerda"] { transform: translate3d(-40px, 0, 0); }
 .js [data-surge="direita"] { transform: translate3d(40px, 0, 0); }
@@ -512,12 +545,14 @@ p { margin: 0 0 1em; }
 /* ---------- Palavras: o título nasce palavra por palavra */
 .js [data-palavras] .palavra {
   display: inline-block; opacity: 0; filter: blur(8px); transform: translateY(.38em);
-  transition: opacity .9s var(--curva-pena), filter .9s var(--curva-pena), transform 1s var(--curva-pena);
-  transition-delay: calc(var(--i, 0) * 75ms + var(--atraso, 0ms));
+  transition: opacity .35s var(--curva-pena), filter .35s var(--curva-pena), transform .4s var(--curva-pena);
+  transition-delay: calc(var(--i, 0) * 22ms + var(--atraso, 0ms));
 }
 .js [data-palavras].visivel .palavra { opacity: 1; filter: none; transform: none; }
 /* a mensagem final é longa: no ritmo do título, quem lê ficava esperando as letras */
-.js .mensagem [data-palavras] .palavra { transition-duration: .5s; transition-delay: calc(var(--i, 0) * 28ms + var(--atraso, 0ms)); }
+.js .mensagem [data-palavras] .palavra { transition-duration: .3s; transition-delay: calc(var(--i, 0) * 12ms + var(--atraso, 0ms)); }
+/* quem passa o dedo depressa já encontra tudo escrito (atlas.js põe .ja quando a rolagem é rápida) */
+.js .ja, .js .ja .palavra { transition: none !important; animation-duration: .01s !important; animation-delay: 0s !important; }
 
 /* ---------- Filete que se traça do centro */
 .js .filete[data-surge]::before, .js .filete[data-surge]::after { transition: transform 1.6s var(--curva-pena) .25s; transform: scaleX(0); }

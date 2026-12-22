@@ -26,8 +26,8 @@
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/cardo-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/cardo-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/atlas.css?v=cc38b4a7">
-<link rel="stylesheet" href="../../assets/css/historia.css?v=b77c9497">
+<link rel="stylesheet" href="../../assets/css/atlas.css?v=4e4bb26d">
+<link rel="stylesheet" href="../../assets/css/historia.css?v=5916382a">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"A Bolívia não tem mar. Mesmo assim, tem uma Marinha com cerca de 5 mil marinheiros.","inLanguage":"pt-BR","image":"https://atlasdonavegador.com/assets/img/bolivia/lancha.webp","author":{"@type":"Organization","name":"Atlas do Navegador","url":"https://atlasdonavegador.com/"},"publisher":{"@type":"Organization","name":"Atlas do Navegador"},"datePublished":"2026-12-19","about":"Como a Bolívia perdeu o mar","video":{"@type":"VideoObject","name":"Como a Bolívia perdeu o mar","embedUrl":"https://www.youtube-nocookie.com/embed/lRT1vjx13so","uploadDate":"2026-12-19","thumbnailUrl":"https://i.ytimg.com/vi/lRT1vjx13so/hqdefault.jpg","description":"A Bolívia não tem mar. Mesmo assim, tem uma Marinha com cerca de 5 mil marinheiros."}}
 </script>
@@ -55,29 +55,20 @@
 
 <main id="historia" data-leitura>
 
-  <!-- ABERTURA: a gravura fica; ao rolar, o gancho sai desfocando e a promessa entra -->
+  <!-- ABERTURA: uma tela só, um título só (usuário, 22/12/2026) -->
   <section class="abertura-viva" data-abertura>
     <div class="abertura-viva__palco">
       <figure class="abertura-viva__gravura">
         <img src="../../assets/img/bolivia/lancha.webp" alt="Gravura: uma lancha da Marinha cortando um lago azul de altitude, com marinheiros de branco no convés e montanhas nevadas ao fundo." width="600" height="1072" fetchpriority="high">
-        <span class="fita fita--lacre abertura-viva__fita" data-anim data-atraso="900">sem mar<span class="sep">·</span>5 mil marinheiros</span>
+        <span class="fita fita--lacre abertura-viva__fita" data-anim data-atraso="200">sem mar<span class="sep">·</span>5 mil marinheiros</span>
       </figure>
       <div class="abertura-viva__texto">
-        <div class="abertura-viva__etapa">
-          <p class="meta" data-surge data-sai="0.12">Guerras que mudaram o mapa · parte 4 · Atlas #14</p>
-          <h1 class="titulo-1 abertura-viva__titulo" data-palavras data-sai="0.16">A Bolívia não tem mar. Mesmo assim, tem uma Marinha com cerca de <span class="destaque">5 mil marinheiros</span>.</h1>
-          <p class="gancho abertura-viva__gancho" data-surge data-atraso="1100" data-sai="0.2">E todo ano, eles desfilam pelas ruas pedindo esse mar de volta.</p>
-        </div>
-        <div class="abertura-viva__etapa abertura-viva__etapa--dois">
-          <p class="meta" data-entra="0.26">A história no mapa · de 1825 até hoje</p>
-          <p class="abertura-viva__promessa" data-entra="0.28">Como o <em>salitre</em>, um imposto de <em>10 centavos</em> e uma guerra deixaram a Bolívia sem o seu <em>litoral</em>.</p>
-          <p class="meta abertura-viva__tempo" data-entra="0.36">Leitura de 5 minutos · vídeo de 2:40</p>
-          <a class="botao" href="#mapa" data-entra="0.4">Comece pelo mapa
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
+        <p class="meta" data-surge>Guerras que mudaram o mapa · parte 4 · Atlas #14</p>
+        <h1 class="titulo-1 abertura-viva__titulo" data-palavras>A Bolívia não tem mar. Mesmo assim, tem uma Marinha com cerca de <span class="destaque">5 mil marinheiros</span>.</h1>
+        <p class="gancho abertura-viva__gancho" data-surge data-atraso="250">E todo ano, eles desfilam pelas ruas pedindo esse mar de volta.</p>
+        <p class="meta abertura-viva__tempo" data-surge data-atraso="350">Leitura de 5 minutos · vídeo de 2:40</p>
       </div>
-      <p class="abertura-viva__rolar meta" aria-hidden="true" data-sai="0.04"><span>Role para ler a história</span><i></i></p>
+      <p class="abertura-viva__rolar meta" aria-hidden="true"><span>Role para ler a história</span><i></i></p>
     </div>
   </section>
 
@@ -121,7 +112,7 @@
 
       <article class="passo" data-estado="nasce">
         <div class="passo__caixa" data-surge="direita" data-cascata="leve">
-          <div class="passo__selo"><span class="selo" data-anim><span><span class="selo__ano">1825</span><span class="selo__rotulo">a Bolívia</span></span></span></div>
+          <div class="passo__selo"><span class="selo" data-anim style="--rotulo: 0.96"><span><span class="selo__ano">1825</span><span class="selo__rotulo">a Bolívia</span></span></span></div>
           <p class="capitular">Quando nasceu, em 1825, a Bolívia tinha <strong>portos no Pacífico</strong>. O primeiro foi Cobija, declarado porto boliviano naquele mesmo ano, numa costa de falésias e deserto.</p>
           <p>Era a capital do departamento do <strong>Litoral</strong>, a faixa que ligava o país ao mar.</p>
         </div>
@@ -135,114 +126,160 @@
       </article>
 
       <article class="passo" data-estado="salitre">
-        <div class="passo__caixa" data-surge="direita" data-cascata="leve">
-          <p>Debaixo daquela areia, havia um tesouro: o <strong>salitre</strong>.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/caliche.webp" alt="Gravura: trabalhadores quebram com picaretas a crosta branca de um deserto plano, com cristais brilhando sob o sol forte." loading="lazy" width="600" height="1072"></figure>
-          <p>Ele virava <strong>adubo e pólvora</strong>, e o mundo inteiro queria comprar.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/embarque.webp" alt="Gravura: trabalhadores descarregam sacos de salitre de carroças de mulas para botes numa praia de deserto, com veleiros esperando na baía." loading="lazy" width="600" height="1072"></figure>
-          <p>Quem extraía eram <strong>empresas chilenas</strong>, com dinheiro inglês e milhares de trabalhadores chilenos.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/oficina.webp" alt="Gravura: uma usina de salitre no deserto, com chaminé de tijolo, trabalhadores carregando sacos e um administrador de cartola anotando num livro." loading="lazy" width="600" height="1072"></figure>
+        <div class="passo__caixa passo__caixa--foto passo__caixa--curto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/caliche.webp" alt="Gravura: trabalhadores quebram com picaretas a crosta branca de um deserto plano, com cristais brilhando sob o sol forte." loading="lazy" width="600" height="1072"></figure>
+          <p class="antes">Debaixo daquela areia, havia um tesouro: o <strong>salitre</strong>.</p>
+        </div>
+      </article>
+
+      <article class="passo" data-estado="salitre">
+        <div class="passo__caixa passo__caixa--foto passo__caixa--curto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/embarque.webp" alt="Gravura: trabalhadores descarregam sacos de salitre de carroças de mulas para botes numa praia de deserto, com veleiros esperando na baía." loading="lazy" width="600" height="1072"></figure>
+          <p class="antes">Ele virava <strong>adubo e pólvora</strong>, e o mundo inteiro queria comprar.</p>
+        </div>
+      </article>
+
+      <article class="passo" data-estado="salitre">
+        <div class="passo__caixa passo__caixa--foto passo__caixa--curto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/oficina.webp" alt="Gravura: uma usina de salitre no deserto, com chaminé de tijolo, trabalhadores carregando sacos e um administrador de cartola anotando num livro." loading="lazy" width="600" height="1072"></figure>
+          <p class="antes">Quem extraía eram <strong>empresas chilenas</strong>, com dinheiro inglês e milhares de trabalhadores chilenos.</p>
         </div>
       </article>
 
       <article class="passo" data-estado="promessa">
-        <div class="passo__caixa" data-surge="direita" data-cascata="leve">
-          <div class="passo__selo"><span class="selo" data-anim><span><span class="selo__ano">1874</span><span class="selo__rotulo">o tratado</span></span></span></div>
-          <p>Em 1874, um tratado fixou a fronteira entre a Bolívia e o Chile no <strong>paralelo 24</strong>.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/tratado.webp" alt="Gravura: um diplomata de casaca assina um documento numa mesa com tinteiro, enquanto outro observa, diante de uma janela alta." loading="lazy" width="600" height="1072"></figure>
+        <div class="passo__caixa passo__caixa--foto passo__caixa--longo" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/tratado.webp" alt="Gravura: um diplomata de casaca assina um documento numa mesa com tinteiro, enquanto outro observa, diante de uma janela alta." loading="lazy" width="600" height="1072"></figure>
+          <div class="passo__selo"><span class="selo" data-anim style="--rotulo: 0.96"><span><span class="selo__ano">1874</span><span class="selo__rotulo">o tratado</span></span></span></div>
+          <p class="antes">Em 1874, um tratado fixou a fronteira entre a Bolívia e o Chile no <strong>paralelo 24</strong>.</p>
           <p>E a Bolívia prometeu ao Chile: por <strong>25 anos</strong>, não aumentaria os impostos das empresas chilenas ao norte dessa linha.</p>
         </div>
       </article>
 
       <article class="passo" data-estado="imposto">
-        <div class="passo__caixa" data-surge="direita" data-cascata="leve">
-          <p>Quatro anos depois, em 1878, criou um imposto novo: <strong>10 centavos por quintal</strong> de salitre exportado.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/decreto.webp" alt="Gravura: um funcionário boliviano de terno escuro assina um decreto com pena numa escrivaninha de madeira." loading="lazy" width="600" height="1072"></figure>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/balanca.webp" alt="Gravura: uma balança antiga de latão com um saco de salitre num prato e algumas moedas de prata no outro." loading="lazy" width="600" height="1072"></figure>
+        <div class="passo__caixa passo__caixa--foto passo__caixa--curto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/decreto.webp" alt="Gravura: um funcionário boliviano de terno escuro assina um decreto com pena numa escrivaninha de madeira." loading="lazy" width="600" height="1072"></figure>
+          <p class="antes">Quatro anos depois, em 1878, criou um imposto novo: <strong>10 centavos por quintal</strong> de salitre exportado.</p>
+        </div>
+      </article>
+
+      <article class="passo" data-estado="imposto">
+        <div class="passo__caixa passo__caixa--foto passo__caixa--curto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/balanca.webp" alt="Gravura: uma balança antiga de latão com um saco de salitre num prato e algumas moedas de prata no outro." loading="lazy" width="600" height="1072"></figure>
           <p>Parecia pouco. <strong>Custou o mar inteiro</strong>.</p>
         </div>
       </article>
 
       <article class="passo" data-estado="leilao">
-        <div class="passo__caixa" data-surge="direita" data-cascata="leve">
-          <div class="passo__selo"><span class="selo" data-anim><span><span class="selo__ano">1879</span><span class="selo__rotulo">14 de fevereiro</span></span></span></div>
-          <p>A empresa se recusou a pagar. A Bolívia mandou <strong>leiloar os bens</strong> dela.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/recusa.webp" alt="Gravura: um gerente de terno, de braços cruzados, empurra um papel de volta por cima da mesa, diante de um funcionário em pé." loading="lazy" width="600" height="1072"></figure>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/lacre.webp" alt="Gravura: funcionários de terno lacram com cera e corda as portas de madeira de um armazém de salitre, enquanto trabalhadores olham." loading="lazy" width="600" height="1072"></figure>
-          <p>No dia do leilão, 14 de fevereiro de 1879, <strong>navios de guerra chilenos</strong> chegaram a Antofagasta.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/navios.webp" alt="Gravura: dois encouraçados a vapor com chaminés altas entram de manhã na baía calma de uma cidade portuária no deserto." loading="lazy" width="600" height="1072"></figure>
+        <div class="passo__caixa passo__caixa--foto passo__caixa--curto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/recusa.webp" alt="Gravura: um gerente de terno, de braços cruzados, empurra um papel de volta por cima da mesa, diante de um funcionário em pé." loading="lazy" width="600" height="1072"></figure>
+          <div class="passo__selo"><span class="selo" data-anim style="--rotulo: 0.74"><span><span class="selo__ano">1879</span><span class="selo__rotulo">14 de fevereiro</span></span></span></div>
+          <p class="antes">A empresa se recusou a pagar.</p>
+        </div>
+      </article>
+
+      <article class="passo" data-estado="leilao">
+        <div class="passo__caixa passo__caixa--foto passo__caixa--curto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/lacre.webp" alt="Gravura: funcionários de terno lacram com cera e corda as portas de madeira de um armazém de salitre, enquanto trabalhadores olham." loading="lazy" width="600" height="1072"></figure>
+          <p class="antes">A Bolívia mandou <strong>leiloar os bens</strong> dela.</p>
+        </div>
+      </article>
+
+      <article class="passo" data-estado="leilao">
+        <div class="passo__caixa passo__caixa--foto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/navios.webp" alt="Gravura: dois encouraçados a vapor com chaminés altas entram de manhã na baía calma de uma cidade portuária no deserto." loading="lazy" width="600" height="1072"></figure>
+          <p class="antes">No dia do leilão, 14 de fevereiro de 1879, <strong>navios de guerra chilenos</strong> chegaram a Antofagasta.</p>
           <p>A cidade, onde a maioria era chilena, foi ocupada <strong>sem resistência</strong>.</p>
         </div>
       </article>
 
       <article class="passo" data-estado="abaroa">
-        <div class="passo__caixa" data-surge="direita" data-cascata="leve">
-          <p>Semanas depois, em 23 de março, perto de Calama, um civil, <strong>Eduardo Abaroa</strong>, defendeu a ponte de Topáter.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/abaroa.webp" alt="Gravura: um homem de bigode, de casaco e chapéu do século 19, com um fuzil antigo junto a uma pequena ponte de madeira sobre um rio de deserto, ao amanhecer." loading="lazy" width="600" height="1072"></figure>
-          <p>E morreu sem se render.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/ponte.webp" alt="Gravura: a mesma ponte de madeira, agora vazia, com um chapéu caído sobre as tábuas e o rio correndo." loading="lazy" width="600" height="1072"><figcaption>A ponte de Topáter, vazia.</figcaption></figure>
+        <div class="passo__caixa passo__caixa--foto passo__caixa--curto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/abaroa.webp" alt="Gravura: um homem de bigode, de casaco e chapéu do século 19, com um fuzil antigo junto a uma pequena ponte de madeira sobre um rio de deserto, ao amanhecer." loading="lazy" width="600" height="1072"></figure>
+          <p class="antes">Semanas depois, em 23 de março, perto de Calama, um civil, <strong>Eduardo Abaroa</strong>, defendeu a ponte de Topáter.</p>
+        </div>
+      </article>
+
+      <article class="passo" data-estado="abaroa">
+        <div class="passo__caixa passo__caixa--foto passo__caixa--curto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/ponte.webp" alt="Gravura: a mesma ponte de madeira, agora vazia, com um chapéu caído sobre as tábuas e o rio correndo." loading="lazy" width="600" height="1072"><figcaption>A ponte de Topáter, vazia.</figcaption></figure>
+          <p class="antes">E morreu sem se render.</p>
         </div>
       </article>
 
       <article class="passo" data-estado="alianca">
-        <div class="passo__caixa" data-surge="direita" data-cascata="leve">
-          <p>O Peru era <strong>aliado secreto</strong> da Bolívia, por um tratado de 1873. Em 5 de abril de 1879, o Chile declarou guerra aos dois.</p>
-          <p>Começava a <strong>Guerra do Pacífico</strong>.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/tropas.webp" alt="Gravura: longas colunas de soldados do século 19 atravessam um deserto imenso sob um céu enorme, levantando poeira." loading="lazy" width="600" height="1072"></figure>
+        <div class="passo__caixa passo__caixa--foto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/tropas.webp" alt="Gravura: longas colunas de soldados do século 19 atravessam um deserto imenso sob um céu enorme, levantando poeira." loading="lazy" width="600" height="1072"></figure>
+          <p class="antes">O Peru era <strong>aliado secreto</strong> da Bolívia, por um tratado de 1873. Em 5 de abril de 1879, o Chile declarou guerra aos dois.</p>
+          <p class="antes">Começava a <strong>Guerra do Pacífico</strong>.</p>
           <p>E essa guerra ia custar muito mais que uma cidade.</p>
         </div>
       </article>
 
       <article class="passo" data-estado="perdas">
-        <div class="passo__caixa" data-surge="direita" data-cascata="leve">
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/mar_guerra.webp" alt="Gravura: dois navios de guerra a vapor no mar ao entardecer, sob um céu pesado, com fumaça saindo das chaminés." loading="lazy" width="600" height="1072"></figure>
+        <div class="passo__caixa passo__caixa--foto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/mar_guerra.webp" alt="Gravura: dois navios de guerra a vapor no mar ao entardecer, sob um céu pesado, com fumaça saindo das chaminés." loading="lazy" width="600" height="1072"></figure>
           <p>O Chile venceu. O Peru perdeu as terras do salitre, a província de <strong>Tarapacá</strong>.</p>
           <p>E a Bolívia perdeu <strong>todo o seu litoral</strong>. Ficou cercada de terra.</p>
         </div>
       </article>
 
       <article class="passo" data-estado="ferrovia">
-        <div class="passo__caixa" data-surge="direita" data-cascata="leve">
+        <div class="passo__caixa passo__caixa--foto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/trem.webp" alt="Gravura: um trem a vapor do começo do século 20 desce a serra em curvas fechadas, com o oceano Pacífico lá embaixo." loading="lazy" width="600" height="1072"></figure>
           <div class="passo__selo"><span class="selo" data-anim><span><span class="selo__ano">1904</span><span class="selo__rotulo">a paz</span></span></span></div>
-          <p>Em 1904, no tratado de paz, o Chile prometeu uma <strong>ferrovia</strong> até o porto de Arica e passagem livre, para sempre.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/trem.webp" alt="Gravura: um trem a vapor do começo do século 20 desce a serra em curvas fechadas, com o oceano Pacífico lá embaixo." loading="lazy" width="600" height="1072"></figure>
+          <p class="antes">Em 1904, no tratado de paz, o Chile prometeu uma <strong>ferrovia</strong> até o porto de Arica e passagem livre, para sempre.</p>
           <p>A ferrovia Arica–La Paz foi inaugurada em 1913.</p>
         </div>
       </article>
 
       <article class="passo" data-estado="portos">
-        <div class="passo__caixa" data-surge="direita" data-cascata="leve">
-          <p>Mas <strong>passagem livre não é mar</strong>.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/fronteira.webp" alt="Gravura: uma longa fila de caminhões parada num posto de fronteira no alto dos Andes, com um motorista encostado na cabine olhando a estrada." loading="lazy" width="600" height="1072"></figure>
-          <p>Hoje, <strong>sete de cada dez toneladas</strong> da carga boliviana passam por portos chilenos.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/porto_hoje.webp" alt="Gravura: um porto moderno numa costa de deserto, com contêineres empilhados, guindastes e caminhões descendo a serra." loading="lazy" width="600" height="1072"></figure>
+        <div class="passo__caixa passo__caixa--foto passo__caixa--curto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/fronteira.webp" alt="Gravura: uma longa fila de caminhões parada num posto de fronteira no alto dos Andes, com um motorista encostado na cabine olhando a estrada." loading="lazy" width="600" height="1072"></figure>
+          <p class="antes">Mas <strong>passagem livre não é mar</strong>.</p>
+        </div>
+      </article>
+
+      <article class="passo" data-estado="portos">
+        <div class="passo__caixa passo__caixa--foto passo__caixa--curto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/porto_hoje.webp" alt="Gravura: um porto moderno numa costa de deserto, com contêineres empilhados, guindastes e caminhões descendo a serra." loading="lazy" width="600" height="1072"></figure>
+          <p class="antes">Hoje, <strong>sete de cada dez toneladas</strong> da carga boliviana passam por portos chilenos.</p>
         </div>
       </article>
 
       <article class="passo" data-estado="praia">
-        <div class="passo__caixa" data-surge="direita" data-cascata="leve">
-          <p>O Peru até cedeu uma praia à Bolívia, ao sul de Ilo, por <strong>99 anos</strong>, em 1992.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/praia.webp" alt="Gravura: uma praia de deserto vazia no Pacífico, com ondas chegando e um marco de pedra sem inscrição." loading="lazy" width="600" height="1072"><figcaption>Bolivia Mar, a praia cedida pelo Peru.</figcaption></figure>
+        <div class="passo__caixa passo__caixa--foto passo__caixa--curto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/praia.webp" alt="Gravura: uma praia de deserto vazia no Pacífico, com ondas chegando e um marco de pedra sem inscrição." loading="lazy" width="600" height="1072"><figcaption>Bolivia Mar, a praia cedida pelo Peru.</figcaption></figure>
+          <p class="antes">O Peru até cedeu uma praia à Bolívia, ao sul de Ilo, por <strong>99 anos</strong>, em 1992.</p>
           <p>Ela segue <strong>quase vazia</strong>.</p>
         </div>
       </article>
 
       <article class="passo" data-estado="titicaca">
-        <div class="passo__caixa" data-surge="direita" data-cascata="leve">
+        <div class="passo__caixa passo__caixa--foto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/haia.webp" alt="Gravura: juízes de toga preta sentados num tribunal de madeira escura, com um deles lendo a sentença." loading="lazy" width="600" height="1072"></figure>
           <div class="passo__selo"><span class="selo" data-anim><span><span class="selo__ano">2018</span><span class="selo__rotulo">Haia</span></span></span></div>
-          <p>Em 2018, a Bolívia levou o caso à <strong>Corte de Haia</strong>, e perdeu: a Corte decidiu que o Chile não tem obrigação de negociar uma saída soberana ao mar.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/haia.webp" alt="Gravura: juízes de toga preta sentados num tribunal de madeira escura, com um deles lendo a sentença." loading="lazy" width="600" height="1072"></figure>
-          <p>A Marinha treina no <strong>lago Titicaca</strong>, a 3.800 metros de altitude.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/titicaca.webp" alt="Gravura: jovens marinheiros de branco remam barcos de treino num lago azul de altitude, ao lado de barcos de junco, com montanhas nevadas ao fundo." loading="lazy" width="600" height="1072"></figure>
-          <p>E todo <strong>23 de março</strong>, o Dia do Mar, o país lembra Abaroa e o mar perdido. A Marinha desfila pelas ruas.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/desfile.webp" alt="Gravura: marinheiros de branco marcham numa rua íngreme de uma cidade andina, com a multidão nas calçadas e crianças acenando." loading="lazy" width="600" height="1072"></figure>
+          <p class="antes">Em 2018, a Bolívia levou o caso à <strong>Corte de Haia</strong>, e perdeu: a Corte decidiu que o Chile não tem obrigação de negociar uma saída soberana ao mar.</p>
+        </div>
+      </article>
+
+      <article class="passo" data-estado="titicaca">
+        <div class="passo__caixa passo__caixa--foto passo__caixa--curto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/titicaca.webp" alt="Gravura: jovens marinheiros de branco remam barcos de treino num lago azul de altitude, ao lado de barcos de junco, com montanhas nevadas ao fundo." loading="lazy" width="600" height="1072"></figure>
+          <p class="antes">A Marinha treina no <strong>lago Titicaca</strong>, a 3.800 metros de altitude.</p>
+        </div>
+      </article>
+
+      <article class="passo" data-estado="titicaca">
+        <div class="passo__caixa passo__caixa--foto passo__caixa--curto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/desfile.webp" alt="Gravura: marinheiros de branco marcham numa rua íngreme de uma cidade andina, com a multidão nas calçadas e crianças acenando." loading="lazy" width="600" height="1072"></figure>
+          <p class="antes">E todo <strong>23 de março</strong>, o Dia do Mar, o país lembra Abaroa e o mar perdido. A Marinha desfila pelas ruas.</p>
         </div>
       </article>
 
       <article class="passo" data-estado="fronteira">
-        <div class="passo__caixa" data-surge="direita" data-cascata="leve">
-          <p>A guerra durou cinco anos, de 1879 a 1884. A fronteira que ela deixou já dura <strong>quase 150</strong>.</p>
-          <figure class="gravura"><img data-paralaxe="0.05" src="../../assets/img/bolivia/cidade_hoje.webp" alt="Gravura: uma cidade costeira no deserto ao entardecer, com prédios entre o mar e a montanha e gente caminhando na orla." loading="lazy" width="600" height="1072"></figure>
+        <div class="passo__caixa passo__caixa--foto passo__caixa--curto" data-surge="direita" data-cascata="leve">
+          <figure class="gravura"><img src="../../assets/img/bolivia/cidade_hoje.webp" alt="Gravura: uma cidade costeira no deserto ao entardecer, com prédios entre o mar e a montanha e gente caminhando na orla." loading="lazy" width="600" height="1072"></figure>
+          <p class="antes">A guerra durou cinco anos, de 1879 a 1884. A fronteira que ela deixou já dura <strong>quase 150</strong>.</p>
         </div>
       </article>
 
@@ -255,9 +292,9 @@
     <div class="final__dentro conteudo">
       <figure class="final__gravura" data-surge="gravura"><img data-paralaxe="0.06" src="../../assets/img/bolivia/marinheiro.webp" alt="Gravura: um jovem marinheiro de uniforme branco na margem de um lago de altitude ao pôr do sol, olhando para o oeste, com uma lancha atracada atrás." loading="lazy" width="600" height="1072"></figure>
       <div class="mensagem">
-        <p data-palavras data-atraso="100">A guerra durou cinco anos, mas a fronteira que ela deixou já dura <strong>quase 150</strong>.</p>
-        <p data-palavras data-atraso="450">Do lado chileno, o deserto virou cidade e trabalho.</p>
-        <p data-palavras data-atraso="800">Do lado boliviano, o mar virou memória, e uma Marinha inteira ainda marcha por ele.</p>
+        <p data-palavras data-atraso="0">A guerra durou cinco anos, mas a fronteira que ela deixou já dura <strong>quase 150</strong>.</p>
+        <p data-palavras data-atraso="150">Do lado chileno, o deserto virou cidade e trabalho.</p>
+        <p data-palavras data-atraso="300">Do lado boliviano, o mar virou memória, e uma Marinha inteira ainda marcha por ele.</p>
       </div>
     </div>
   </section>
@@ -323,8 +360,8 @@
   </div>
 </footer>
 
-<script src="../../assets/js/atlas.js?v=7582473d" defer></script>
+<script src="../../assets/js/atlas.js?v=13f76e4c" defer></script>
 <script src="../../assets/js/mapas/como-a-bolivia-perdeu-o-mar.js?v=7381a3de" defer></script>
-<script src="../../assets/js/mapa-vivo.js?v=e92c49b7" defer></script>
+<script src="../../assets/js/mapa-vivo.js?v=4112dd9e" defer></script>
 </body>
 </html>

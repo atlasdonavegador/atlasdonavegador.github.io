@@ -58,16 +58,19 @@
     var pulso = el('circle', { class: 'm-pulso', 'data-r': 6 }, camadas.pontos);
     var pulsoCentro = el('circle', { fill: '#9E2A2B', stroke: '#F6ECD6', 'data-r': 4 }, camadas.pontos);
 
+    /* o Chrome não aceita letra acima de 10.000 unidades: em mapas medidos em metros, a camada dos nomes é ampliada K vezes e tudo nela entra dividido por K */
+    var K = Object.keys(D.vistas).some(function (v) { return Math.max(D.vistas[v][2], D.vistas[v][3]) > 50000; }) ? 1000 : 1;
+    if (K > 1) camadas.rotulos.setAttribute('transform', 'scale(' + K + ')');
     var rotulos = {};
     Object.keys(D.rotulos).forEach(function (id) {
       var r = D.rotulos[id];
-      var t = el('text', { x: r[0], y: r[1], class: 'm-rotulo' + (r[3] ? ' m-rotulo--' + r[3] : ''), 'dominant-baseline': 'middle' }, camadas.rotulos);
+      var t = el('text', { x: r[0] / K, y: r[1] / K, class: 'm-rotulo' + (r[3] ? ' m-rotulo--' + r[3] : ''), 'dominant-baseline': 'middle' }, camadas.rotulos);
       t.textContent = r[2];
       rotulos[id] = t;
     });
 
     quadro.appendChild(svg);
-    return { svg: svg, camadas: camadas, areas: areas, linhas: linhas, setas: setas, pontos: pontos, pulso: pulso, pulsoCentro: pulsoCentro, rotulos: rotulos };
+    return { svg: svg, camadas: camadas, areas: areas, linhas: linhas, setas: setas, pontos: pontos, pulso: pulso, pulsoCentro: pulsoCentro, rotulos: rotulos, K: K };
   }
 
   function ponta(x, y, ang, r) {
@@ -91,7 +94,11 @@
     this.atual = null;
     this.pulsoEm = null;
     var self = this;
-    window.addEventListener('resize', function () { self.escala(); });
+    window.addEventListener('resize', function () {
+      self.escala();
+      var E = self.atual && D.estados[self.atual];
+      if (E) { var some = self.encaixar(E, D.vistas[E.vista]); (E.rotulos || []).forEach(function (id) { if (self.m.rotulos[id]) self.m.rotulos[id].classList.toggle('visivel', !some[id]); }); }
+    });
     this.escala();
   }
 
@@ -106,8 +113,8 @@
     /* com espessura fixa na tela (non-scaling-stroke), o Chrome mede o tracejado em pixels: no zoom forte, o traço de comprimento 1 cobria só parte da linha */
     this.fig.style.setProperty('--traco', Math.max(1, 1 / s).toFixed(3));
     var px = w < 520 ? 10.5 : 12.5, m = this.m, D = this.D;
-    m.camadas.rotulos.style.fontSize = (px * s) + 'px';
-    m.camadas.rotulos.style.strokeWidth = (px * s * .42) + 'px';
+    m.camadas.rotulos.style.fontSize = (px * s / m.K) + 'px';
+    m.camadas.rotulos.style.strokeWidth = (px * s * .42 / m.K) + 'px';
     m.raios.forEach(function (c) { c[0].setAttribute('r', c[1] * s); c[0].setAttribute('stroke-width', 1.2 * s); });
     Object.keys(m.setas).forEach(function (k) {
       var a = D.linhas[k].seta;
@@ -173,6 +180,45 @@
     }
   }
 
+  /* Encaixa os nomes no enquadramento final: nenhum fica cortado na borda, nem por cima de outro nome ou do contador.
+     Cada nome anda o mínimo possível a partir do lugar dele; o que ficou longe do quadro não aparece. */
+  Mapa.prototype.encaixar = function (E, vista) {
+    var m = this.m, D = this.D, w = this.quadro.clientWidth || 600, h = this.quadro.clientHeight || 600;
+    var s = Math.max(vista[2] / w, vista[3] / h), px = w < 520 ? 10.5 : 12.5, borda = 11, some = {};
+    var cx = vista[0] + vista[2] / 2, cy = vista[1] + vista[3] / 2;
+    var fonte = parseFloat(m.camadas.rotulos.style.fontSize) || 1, postos = [];
+    if (E.contador && this.contadorBox) {
+      var c = this.contadorBox, nc = c.querySelector('.contador__numero'), antes = nc.textContent;
+      nc.textContent = Number(E.contador[0]).toLocaleString('pt-BR');   // mede já com o número final
+      var a = c.getBoundingClientRect(), q = this.quadro.getBoundingClientRect();
+      nc.textContent = antes;
+      postos.push([a.left - q.left - 4, a.top - q.top - 14, a.right - q.left + 6, a.bottom - q.top + 2]);
+    }
+    var pontos = (E.pontos || []).filter(function (k) { return D.pontos[k]; }).map(function (k) { return [(D.pontos[k][0] - cx) / s + w / 2, (D.pontos[k][1] - cy) / s + h / 2]; });
+    (E.rotulos || []).forEach(function (id) {
+      var r = D.rotulos[id], t = m.rotulos[id];
+      if (!r) return;
+      var x = (r[0] - cx) / s + w / 2, y = (r[1] - cy) / s + h / 2;
+      var mw = t.getComputedTextLength() / fonte * px / 2, mh = px * .62;
+      if (x < -30 || x > w + 30 || y < -20 || y > h + 20) { some[id] = true; return; }
+      var melhor = null;
+      for (var dy = -99; dy <= 99; dy += 3) for (var dx = -120; dx <= 120; dx += 8) {
+        var X = Math.min(Math.max(x + dx, mw + borda), w - mw - borda), Y = Math.min(Math.max(y + dy, mh + borda), h - mh - borda);
+        var custo = Math.abs(X - x) * .8 + Math.abs(Y - y);
+        postos.forEach(function (q) {
+          var a = Math.min(X + mw, q[2]) - Math.max(X - mw, q[0]), b = Math.min(Y + mh, q[3]) - Math.max(Y - mh, q[1]);
+          if (a > 0 && b > 0) custo += 60 + b * 4;
+        });
+        pontos.forEach(function (q) { if (Math.abs(q[0] - X) < mw + 3 && Math.abs(q[1] - Y) < mh + 3) custo += 14; });
+        if (!melhor || custo < melhor[0]) melhor = [custo, X, Y];
+      }
+      postos.push([melhor[1] - mw, melhor[2] - mh, melhor[1] + mw, melhor[2] + mh]);
+      t.setAttribute('x', ((melhor[1] - w / 2) * s + cx) / m.K);
+      t.setAttribute('y', ((melhor[2] - h / 2) * s + cy) / m.K);
+    });
+    return some;
+  };
+
   Mapa.prototype.aplicar = function (nome) {
     var E = this.D.estados[nome];
     if (!E || nome === this.atual) return;
@@ -195,10 +241,10 @@
     });
 
     // linhas: as que já estavam ficam; as novas se desenham uma depois da outra
-    var lin = E.linhas || {}, novas = 0, base = anterior ? 700 : 300;
+    var lin = E.linhas || {}, novas = 0, base = anterior ? 350 : 200;
     Object.keys(m.linhas).forEach(function (k) {
       var modo = lin[k] || 'oculto', ln = m.linhas[k], atraso = 0;
-      if (modo === 'desenhar' && !ln.classList.contains('desenhada')) { atraso = base + novas * 750; novas++; }
+      if (modo === 'desenhar' && !ln.classList.contains('desenhada')) { atraso = base + novas * 500; novas++; }
       modoLinha(ln, modo, atraso);
       if (m.setas[k]) {
         var mostra = modo === 'desenhar' || modo === 'fixo' || modo === 'redesenhar';
@@ -214,11 +260,15 @@
     m.pulso.style.opacity = m.pulsoCentro.style.opacity = E.pulso ? 1 : 0;
     m.pulso.style.visibility = m.pulsoCentro.style.visibility = E.pulso ? 'visible' : 'hidden'; // a animação do pulso ignora a opacidade
 
+    // o contador entra antes, para os nomes saberem o lugar dele
+    if (this.contadorBox && E.contador) this.contadorBox.querySelector('.contador__unidade').textContent = E.contador[1];
+    var some = this.encaixar(E, D.vistas[E.vista]);
+
     // rótulos sobem um a um
     Object.keys(m.rotulos).forEach(function (id) {
       var i = (E.rotulos || []).indexOf(id), t = m.rotulos[id];
-      t.style.transitionDelay = i >= 0 ? (900 + i * 220) + 'ms' : '0ms';
-      t.classList.toggle('visivel', i >= 0);
+      t.style.transitionDelay = i >= 0 ? (400 + i * 110) + 'ms' : '0ms';
+      t.classList.toggle('visivel', i >= 0 && !some[id]);
     });
 
     if (this.legenda) this.legenda.textContent = E.legenda;
@@ -229,7 +279,7 @@
         var num = box.querySelector('.contador__numero');
         num.setAttribute('data-casas', String((String(E.contador[0]).split('.')[1] || '').length));   /* 8,5 */
         box.classList.add('ativo');
-        if (window.Atlas) window.Atlas.contar(num, E.contador[0], 1700); else num.textContent = E.contador[0];
+        if (window.Atlas) window.Atlas.contar(num, E.contador[0], 1000); else num.textContent = E.contador[0];
       } else box.classList.remove('ativo');
     }
     this.escala();

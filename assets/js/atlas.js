@@ -19,16 +19,27 @@
   var obs = 'IntersectionObserver' in window ? new IntersectionObserver(function (entradas) {
     entradas.forEach(function (e) {
       if (!e.isIntersecting) return;
+      if (rapido()) e.target.classList.add('ja');
       revelar(e.target);
       obs.unobserve(e.target);
     });
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 }) : null;
+  }, { rootMargin: '0px 0px 0px 0px', threshold: 0 }) : null;
+
+  /* velocidade da rolagem: quem passa o dedo depressa não espera letra nenhuma */
+  var yAntes = 0, tAntes = 0, veloz = 0;
+  window.addEventListener('scroll', function () {
+    var t = performance.now(), y = window.scrollY, dt = t - tAntes;
+    if (dt > 0) veloz = dt > 200 ? 0 : Math.abs(y - yAntes) / dt;
+    yAntes = y; tAntes = t;
+  }, { passive: true });
+  function rapido() { return veloz > 2.2 && performance.now() - tAntes < 150; }   /* px por milissegundo */
 
   function revelar(el) {
     if (el._revelado) return;
     el._revelado = true;
-    var atraso = parseInt(el.getAttribute('data-atraso') || '0', 10);
+    var atraso = el.classList.contains('ja') ? 0 : Math.min(350, parseInt(el.getAttribute('data-atraso') || '0', 10));   /* nada espera mais que isso */
     var surge = el.matches('[data-surge], .revela');
+    var atraso0 = atraso;
     if (surge && atraso) { el.style.setProperty('--atraso', atraso + 'ms'); atraso = 0; }
     if (el.hasAttribute('data-palavras')) { el.style.setProperty('--atraso', atraso + 'ms'); atraso = 0; }
     setTimeout(function () {
@@ -36,7 +47,7 @@
       if (el.hasAttribute('data-contar')) contar(el);
       if (surge) {
         var i = parseFloat(getComputedStyle(el).getPropertyValue('--i')) || 0;
-        setTimeout(function () { el.classList.add('assentou'); }, 1500 + i * 120 + (parseInt(el.getAttribute('data-atraso') || '0', 10)));
+        setTimeout(function () { el.classList.add('assentou'); }, 700 + i * 50 + atraso0);
       }
     }, atraso);
   }
@@ -118,7 +129,7 @@
   /* ---------- Contador: sobe até o número dito na narração, no formato brasileiro */
   function contar(el, alvo, duracao) {
     alvo = alvo != null ? alvo : parseFloat(el.getAttribute('data-contar'));
-    duracao = duracao || parseInt(el.getAttribute('data-duracao') || '1600', 10);
+    duracao = duracao || parseInt(el.getAttribute('data-duracao') || '1000', 10);
     var casas = parseInt(el.getAttribute('data-casas') || '0', 10);
     var fmt = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
     var t0 = null;
@@ -372,7 +383,19 @@
     n.addEventListener('click', function (e) { if (e.target.closest('a')) por(false); });
   }
 
+  /* ---------- Altura útil do celular: mede 1 tela com a barra do navegador aberta, que não muda ao rolar */
+  function altura_util() {
+    var r = document.createElement('i');
+    r.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100vh;height:100svh';
+    document.body.appendChild(r);
+    var h = r.offsetHeight; r.remove();
+    raiz.classList.toggle('tela-baixa', h < 610);
+    raiz.classList.toggle('tela-alta', h >= 730);
+  }
+  window.addEventListener('resize', altura_util);
+
   document.addEventListener('DOMContentLoaded', function () {
+    altura_util();
     menu(); fileiras();
     document.querySelectorAll('[data-abertura]').forEach(abertura);
     observar();
