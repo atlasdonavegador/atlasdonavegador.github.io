@@ -32,7 +32,8 @@
     if (dt > 0) veloz = dt > 200 ? 0 : Math.abs(y - yAntes) / dt;
     yAntes = y; tAntes = t;
   }, { passive: true });
-  function rapido() { return veloz > 2.2 && performance.now() - tAntes < 150; }   /* px por milissegundo */
+  var guiando = false;   /* a página está indo sozinha para a próxima parte: as letras surgem normalmente */
+  function rapido() { return !guiando && veloz > 2.2 && performance.now() - tAntes < 150; }   /* px por milissegundo */
 
   function revelar(el) {
     if (el._revelado) return;
@@ -383,6 +384,108 @@
     n.addEventListener('click', function (e) { if (e.target.closest('a')) por(false); });
   }
 
+  /* ---------- Leitura no celular: um deslize de dedo = uma parte, com qualquer força
+     O encaixe do navegador (scroll-snap) deixa passar várias partes quando o impulso é grande. Aqui o dedo move a página
+     só até a parte vizinha. Na primeira parte para cima e na última para baixo, a rolagem volta a ser a normal. */
+  function umaPorVez() {
+    var passos = Array.prototype.slice.call(document.querySelectorAll('.rolagem .passo'));
+    if (!passos.length || !('ontouchstart' in window)) return;
+    var estreito = window.matchMedia('(max-width: 860px)');
+    var paradas = [], g = null, quadro = 0, destino = null, livre = null, relogio = 0;
+    function vigiar() { clearTimeout(relogio); relogio = setTimeout(function () { livre = null; }, 250); }   /* o impulso acabou: nada mais a segurar */
+
+    function medir() {
+      paradas = [];
+      var topo = parseFloat(getComputedStyle(passos[0]).scrollMarginTop) || 0, cabe = window.innerHeight - topo;
+      passos.forEach(function (p) {
+        var r = p.getBoundingClientRect(), y = Math.round(r.top + window.scrollY - topo), sobra = r.height - cabe;
+        paradas.push(y);
+        /* letra muito grande no aparelho: a parte que não cabe ganha paradas no meio, para nada ficar sem ler */
+        for (var d = cabe * .8; sobra > 12; d += cabe * .8) { paradas.push(Math.round(y + Math.min(d, sobra))); if (d >= sobra) break; }
+      });
+    }
+    function encaixe(ligado) { raiz.style.scrollSnapType = ligado ? '' : 'none'; }
+    function rolar(y) { window.scrollTo({ top: y, behavior: 'instant' }); }
+    function parar() { cancelAnimationFrame(quadro); quadro = 0; }
+    function irAte(i) {
+      parar(); encaixe(false);
+      var de = window.scrollY, ate = paradas[i], t0 = null, dur = Math.min(420, 200 + Math.abs(ate - de) * .5);
+      guiando = destino === null; destino = i;
+      quadro = requestAnimationFrame(function passo(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min(1, (t - t0) / dur);
+        rolar(de + (ate - de) * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) { quadro = requestAnimationFrame(passo); return; }
+        quadro = 0; destino = null; guiando = false; encaixe(true);
+      });
+    }
+
+    window.addEventListener('touchstart', function (e) {
+      livre = null;
+      if (!estreito.matches || e.touches.length > 1) { if (g && g.meu) irAte(g.base); g = null; return; }
+      var ocupado = destino;
+      if (!quadro) medir();
+      var y = window.scrollY, u = paradas.length - 1, base = -1;
+      if (ocupado !== null) base = ocupado;
+      else if (y >= paradas[0] - 4 && y <= paradas[u] + 4) {
+        base = 0;
+        paradas.forEach(function (p, i) { if (Math.abs(p - y) < Math.abs(paradas[base] - y)) base = i; });
+      }
+      g = { x: e.touches[0].clientX, y: e.touches[0].clientY, y0: y, base: base, meu: null, t: e.timeStamp, ult: e.touches[0].clientY, v: 0 };
+    }, { passive: true });
+
+    window.addEventListener('touchmove', function (e) {
+      if (!g || e.touches.length > 1) return;
+      var t = e.touches[0], dy = g.y - t.clientY, u = paradas.length - 1;
+      if (g.meu === null) {
+        var saindo = (g.base === u && dy > 0) || (g.base === 0 && dy < 0);
+        g.meu = g.base >= 0 && !saindo && e.cancelable && Math.abs(dy) >= Math.abs(g.x - t.clientX);
+        if (g.meu) { parar(); encaixe(false); } else {
+          if (quadro) { parar(); destino = null; guiando = false; }
+          /* saindo da leitura (ou ainda perto dela, indo embora), o encaixe não puxa a pessoa de volta */
+          var antes = g.y0 < paradas[0], longe = antes ? paradas[0] - g.y0 : g.y0 - paradas[u];
+          encaixe(!saindo && (longe > window.innerHeight * .6 || (antes ? dy > 0 : dy < 0)));
+        }
+      }
+      if (!g.meu) return;
+      if (e.cancelable) e.preventDefault();
+      var dt = e.timeStamp - g.t;
+      if (dt > 0) { g.v = .6 * (g.ult - t.clientY) / dt + .4 * g.v; g.t = e.timeStamp; g.ult = t.clientY; }
+      g.dy = dy;
+      rolar(Math.max(paradas[Math.max(0, g.base - 1)], Math.min(paradas[Math.min(u, g.base + 1)], g.y0 + dy)));
+    }, { passive: false });
+
+    function soltar(e) {
+      if (!g) return;
+      var u = paradas.length - 1, dy = g.dy || 0, y = g.y0;
+      if (g.meu) {
+        if (e.timeStamp - g.t > 90) g.v = 0;
+        var lado = Math.abs(dy) > 45 || (Math.abs(g.v) > .35 && Math.abs(dy) > 12) ? (dy > 0 ? 1 : -1) : 0;
+        if (lado && g.v * lado < -.35) lado = 0;   /* voltou o dedo antes de soltar: desistiu */
+        irAte(Math.max(0, Math.min(u, g.base + lado)));
+      } else if (g.meu === null && quadro === 0 && destino !== null) irAte(destino);
+      else if (g.meu === false) {
+        /* veio de fora com impulso: a leitura começa na primeira parte (ou, subindo, na última), sem passar direto */
+        if (y < paradas[0] - 4) livre = { max: 0 };
+        else if (y > paradas[u] + 4) livre = { min: u };
+        vigiar();
+      }
+      g = null;
+    }
+    window.addEventListener('touchend', soltar, { passive: true });
+    window.addEventListener('touchcancel', soltar, { passive: true });
+    window.addEventListener('scroll', function () {
+      if (!livre) return;
+      vigiar();
+      var y = window.scrollY, i = livre.max !== undefined ? (y > paradas[livre.max] + 2 ? livre.max : -1) : (y < paradas[livre.min] - 2 ? livre.min : -1);
+      if (i < 0) return;
+      livre = null;
+      raiz.style.overflow = 'hidden';   /* corta o impulso do navegador */
+      rolar(paradas[i]);
+      requestAnimationFrame(function () { rolar(paradas[i]); requestAnimationFrame(function () { raiz.style.overflow = ''; rolar(paradas[i]); }); });
+    }, { passive: true });
+  }
+
   /* ---------- Altura útil do celular: mede 1 tela com a barra do navegador aberta, que não muda ao rolar */
   function altura_util() {
     var r = document.createElement('i');
@@ -396,6 +499,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     altura_util();
+    umaPorVez();
     menu(); fileiras();
     document.querySelectorAll('[data-abertura]').forEach(abertura);
     observar();
