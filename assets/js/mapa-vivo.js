@@ -248,8 +248,8 @@
         for (k = 0; k < pontos.length; k++) if (Math.abs(pontos[k][0] - X) < mw + 3 && Math.abs(pontos[k][1] - Y) < mh + 3) custo += 14;
         if (!melhor || custo < melhor[0]) melhor = [custo, X, Y];
       }
-      testar(0, 0);   /* quase sempre o lugar original já serve */
-      if (melhor[0] > 20) for (var dy = -99; dy <= 99; dy += 3) for (var dx = -120; dx <= 120; dx += 8) testar(dx, dy);
+      testar(0, 0);   /* lugar original livre: nem procura. Se cobre um ponto ou outro nome, procura o melhor lugar perto */
+      if (melhor[0] > 0) for (var dy = -99; dy <= 99; dy += 3) for (var dx = -120; dx <= 120; dx += 8) testar(dx, dy);
       postos.push([melhor[1] - mw, melhor[2] - mh, melhor[1] + mw, melhor[2] + mh]);
       /* o desvio vale em pixels e muda aos poucos com a câmera: um nome que já estava na tela não pula de lugar */
       var o = desvios[id], novo = [melhor[1] - x, melhor[2] - y], agora = o && t.classList.contains('visivel') ? [o[0][0] + (o[1][0] - o[0][0]) * prog, o[0][1] + (o[1][1] - o[0][1]) * prog] : novo;
