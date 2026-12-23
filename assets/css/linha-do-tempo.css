@@ -6,6 +6,9 @@
 .lt__cabeca { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--e2) var(--e6); margin-bottom: var(--e4); }
 .lt__apoio { margin: 0; color: var(--texto-suave); }
 
+/* a volta para o começo de Histórias, onde está o mapa-múndi das regiões */
+.lt__voltar { display: flex; width: fit-content; font-size: .9rem; letter-spacing: .06em; padding: .6rem 1.1rem; margin-bottom: var(--e4); white-space: nowrap; }
+
 /* ---------- Mapa: a câmera vai até o lugar de cada ano */
 .lt__mapa { position: relative; margin: 0; overflow: hidden; background-color: #DCE3DA; height: clamp(240px, 38vh, 430px); }
 .lt__tela { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1786 / 771; transform-origin: 0 0; --z: 1; }
@@ -92,12 +95,13 @@
 .lt__seta:disabled { visibility: hidden; }
 
 @media (max-width: 760px) {
-  .lt { padding: var(--e4) 0 var(--e6); }
+  .lt { padding: .7rem 0 var(--e6); }
+  .lt__voltar { margin: 0 var(--e4) .8rem; padding: .5rem 1rem; min-height: 42px; }
   .lt__cabeca { padding: 0 var(--e4); margin-bottom: var(--e3); gap: .2rem; }
   .lt__cabeca .titulo-1 { font-size: 1.6rem; }
   .lt__apoio { font-size: 1.02rem; line-height: 1.3; }
   .lt__resto, .lt__lugar { display: none; }
-  .lt__mapa { height: 30vh; height: 30svh; min-height: 190px; border-left: 0; border-right: 0; }
+  .lt__mapa { height: 28vh; height: 28svh; min-height: 190px; border-left: 0; border-right: 0; }
   .lt__data { padding: .7rem 0 0 var(--e4); justify-content: flex-start; min-width: 0; right: 0; bottom: auto; padding-bottom: 1.6rem; background: linear-gradient(180deg, rgba(246, 236, 214, .95) 40%, rgba(246, 236, 214, 0)); flex-direction: row; align-items: baseline; justify-content: flex-start; gap: .8rem; }
   .lt__ano { font-size: 3rem; }
   .lt__seculo { margin: 0; font-size: 1.08rem; }
